@@ -63,7 +63,7 @@ export const projects = [
     tagline: "One analyst workflow over internal research and SharePoint documents.",
     tags: ["Azure AI Foundry Agents", "FastAPI", "Neo4j", "GraphRAG"],
     description:
-      "Agentic graph-RAG research assistant unifying internal research and SharePoint documents into one analyst workflow. Evidence-linked answers with source citations and auditable tool-call traces, cutting research lookup from a full day of manual searching to 5 seconds per query.",
+      "Agentic graph-RAG research assistant unifying internal research and SharePoint documents into one analyst workflow. Evidence-linked answers with source citations and auditable tool-call traces, cutting research lookup from up to a full day of manual searching to 5 seconds per query.",
     bullets: [
       "Refactored prompts into reusable schema-injected templates",
       "Adopted async database sessions",
@@ -85,22 +85,50 @@ export const projects = [
     ],
     recruiter: {
       headline:
-        "Cut research lookup from up to a full day of manual searching to 5 seconds per query, with answers analysts can trace back to their sources.",
+        "Cut research lookup from up to a full day of manual searching to 5 seconds per query, with source-cited answers.",
+      value: [
+        {
+          label: "Time saved",
+          text: "Research lookup that took up to a full day of manual searching now takes 5 seconds per query.",
+        },
+        {
+          label: "Trust & control",
+          text: "Answers are evidence-linked, with source citations and auditable tool-call traces.",
+        },
+        {
+          label: "Reach",
+          text: "Internal research and SharePoint documents are unified into one analyst workflow.",
+        },
+      ],
       points: [
-        "One place to ask questions across internal research and SharePoint documents",
-        "Every answer comes with source citations, so analysts can check the evidence",
-        "An auditable record of the tool calls behind each answer",
-        "Shipped through an automated build-and-deploy pipeline",
+        "Built an agentic AI research assistant on a graph database (Neo4j) that returns evidence-linked answers",
+        "Refactored its prompts into reusable schema-injected templates and adopted async database sessions",
+        "Containerised the stack with Podman Compose and shipped it via an Azure DevOps CI/CD pipeline",
       ],
     },
     engineer: {
       highlights: [
-        "Agentic graph-RAG research assistant built with Azure AI Foundry Agents, FastAPI and Neo4j",
-        "Unifies internal research and SharePoint documents into one analyst workflow",
-        "Returns evidence-linked answers with source citations and auditable tool-call traces",
-        "Prompts refactored into reusable schema-injected templates",
-        "Adopted async database sessions",
+        "Agentic graph-RAG over internal research and SharePoint documents, built with Azure AI Foundry Agents, FastAPI and Neo4j",
+        "Evidence-linked answers: source citations plus auditable tool-call traces",
+        "Prompts refactored into reusable schema-injected templates; async database sessions adopted",
         "Containerised with Podman Compose and shipped via an Azure DevOps CI/CD pipeline",
+      ],
+      tables: [
+        {
+          title: "Component responsibilities",
+          columns: ["Component", "Responsibility", "From the resume"],
+          rows: [
+            ["Azure AI Foundry Agents", "Agent layer of the graph-RAG assistant", "\"agentic graph-RAG research assistant\"; \"auditable tool-call traces\""],
+            ["FastAPI", "Part of the assistant's stack", "\"built … with Azure AI Foundry Agents, FastAPI and Neo4j\""],
+            ["Neo4j", "Graph database of the graph-RAG assistant", "\"agentic graph-RAG … Neo4j\""],
+            ["Internal research + SharePoint documents", "Document sources unified into one analyst workflow", "\"unifying internal research and SharePoint documents\""],
+            ["Schema-injected templates", "Reusable prompt templates", "\"refactored prompts into reusable schema-injected templates\""],
+            ["Async database sessions", "Database access pattern used by the stack", "\"adopted async database sessions\""],
+            ["Podman Compose", "Containerises the stack", "\"containerised the stack with Podman Compose\""],
+            ["Azure DevOps CI/CD pipeline", "Ships the stack", "\"shipped it via an Azure DevOps CI/CD pipeline\""],
+          ],
+          note: "Built only from details stated in the resume; internals beyond these are not published here.",
+        },
       ],
     },
     diagram: {
@@ -203,19 +231,41 @@ export const projects = [
     ],
     recruiter: {
       headline: "Cut first-draft private-credit memo preparation from 2 working days to 30 minutes.",
+      value: [
+        {
+          label: "Time saved",
+          text: "First-draft memo preparation fell from 2 working days to 30 minutes.",
+        },
+        {
+          label: "Trust & control",
+          text: "Memo drafts are cited, and sign-in runs through Entra ID single sign-on.",
+        },
+      ],
       points: [
-        "Drafts arrive with citations, so reviewers can see where each claim comes from",
-        "Secure company sign-in (Entra ID single sign-on)",
-        "Drafts export to a Word document (DOCX)",
-        "Delivered as a full platform: a web app on top of a .NET 10 API with 13 endpoints and 25 services",
+        "Architected the platform: a .NET 10 API with 13 endpoints and 25 services behind a React web app",
+        "Orchestrated GPT-4o and GPT-5-mini to draft cited private-credit memos",
+        "Added Entra ID single sign-on and DOCX export",
       ],
     },
     engineer: {
       highlights: [
-        "Architected a .NET 10 API with 13 endpoints and 25 services",
-        "React front end",
+        "Architected a .NET 10 API (13 endpoints, 25 services) with a React front end",
         "Orchestrates GPT-4o / GPT-5-mini to draft cited private-credit memos",
         "Entra ID SSO and DOCX export",
+      ],
+      tables: [
+        {
+          title: "Component responsibilities",
+          columns: ["Component", "Responsibility", "From the resume"],
+          rows: [
+            [".NET 10 API", "Backend of the memo platform", "13 endpoints, 25 services"],
+            ["React front end", "User interface of the platform", "\"with a React front end\""],
+            ["GPT-4o / GPT-5-mini", "Models orchestrated to draft cited private-credit memos", "\"orchestrating GPT-4o / GPT-5-mini to draft cited private-credit memos\""],
+            ["Entra ID SSO", "Single sign-on for platform users", "\"Entra ID SSO\""],
+            ["DOCX export", "Exports memo drafts as Word documents", "\"DOCX export\""],
+          ],
+          note: "Built only from details stated in the resume; internals beyond these are not published here.",
+        },
       ],
     },
     diagram: {
@@ -290,20 +340,40 @@ export const projects = [
     ],
     recruiter: {
       headline: "Replaced paid transcription subscriptions, saving $6,116+ per year across 30+ analysts.",
+      value: [
+        {
+          label: "Cost removed",
+          text: "$6,116+ per year in transcription subscription costs eliminated across 30+ analysts.",
+        },
+        {
+          label: "Reliability",
+          text: "The application is backed by 222 automated tests.",
+        },
+      ],
       points: [
-        "Turns recordings into speaker-labelled, timestamped transcripts",
-        "Exports to Word or PDF",
-        "Runs as a desktop application",
-        "Backed by 222 automated tests",
+        "Built a desktop app (PyQt6) that turns speech into speaker-labelled, timestamped transcripts",
+        "Combined MAI-Transcribe speech-to-text with an LLM post-processing step",
       ],
     },
     engineer: {
       highlights: [
         "PyQt6 desktop application",
-        "Speech-to-text with MAI-Transcribe, producing speaker-labelled, timestamped transcripts",
-        "LLM post-processing of the transcript",
-        "Word and PDF export",
-        "222 automated tests",
+        "MAI-Transcribe plus LLM post-processing, producing speaker-labelled, timestamped transcripts",
+        "Word and PDF export, with 222 automated tests",
+      ],
+      tables: [
+        {
+          title: "Component responsibilities",
+          columns: ["Component", "Responsibility", "From the resume"],
+          rows: [
+            ["PyQt6", "Desktop application", "\"Developed a PyQt6 app\""],
+            ["MAI-Transcribe", "Speech-to-text, with LLM post-processing, for speaker-labelled, timestamped transcripts", "\"speaker-labelled, timestamped transcripts with MAI-Transcribe\""],
+            ["LLM post-processing", "Processes the transcript after speech-to-text", "\"LLM post-processing\""],
+            ["Word/PDF export", "Exports transcripts as Word or PDF documents", "\"Word/PDF export\""],
+            ["Automated test suite", "Tests the application", "222 automated tests"],
+          ],
+          note: "Built only from details stated in the resume; internals beyond these are not published here.",
+        },
       ],
     },
     diagram: {
@@ -382,10 +452,19 @@ export const projects = [
     recruiter: {
       headline:
         "Cut extraction of tables, charts and infographics from IPO prospectuses from 2–3 days to 30 minutes.",
+      value: [
+        {
+          label: "Time saved",
+          text: "Extraction from 400-page prospectuses fell from 2–3 days to 30 minutes.",
+        },
+        {
+          label: "Scale",
+          text: "The pipeline detects tables, charts and infographics in 400-page IPO prospectuses.",
+        },
+      ],
       points: [
-        "Works on prospectuses of around 400 pages",
-        "Automatically finds tables, charts and infographics in the document",
-        "Turns days of manual extraction into a half-hour job",
+        "Built a document-AI pipeline that detects tables, charts and infographics in IPO prospectuses (DRHP)",
+        "Combined Azure AI Foundry vision models with pdfplumber to detect that content for extraction to Excel",
       ],
     },
     engineer: {
@@ -393,6 +472,19 @@ export const projects = [
         "Document-AI pipeline over 400-page IPO prospectuses (DRHP)",
         "Detects tables, charts and infographics with Azure AI Foundry vision models and pdfplumber",
         "Cut extraction from 2–3 days to 30 minutes",
+      ],
+      tables: [
+        {
+          title: "Component responsibilities",
+          columns: ["Component", "Responsibility", "From the resume"],
+          rows: [
+            ["DRHP prospectus (PDF)", "Source document", "\"400-page prospectuses\""],
+            ["Azure AI Foundry vision models", "Detect tables, charts and infographics", "\"detecting tables, charts and infographics … with Azure AI Foundry vision models and pdfplumber\""],
+            ["pdfplumber", "Detects tables, charts and infographics, together with the vision models", "\"Azure AI Foundry vision models and pdfplumber\""],
+            ["Excel output", "Destination of the extracted content", "Project title: \"DRHP to Excel\""],
+          ],
+          note: "Built only from details stated in the resume; internals beyond these are not published here.",
+        },
       ],
     },
     diagram: {
@@ -451,16 +543,42 @@ export const projects = [
     recruiter: {
       headline:
         "Automated cloud identity and access setup as code across 5+ repositories, plus 11 Bicep modules spanning 15 Azure resource types.",
+      value: [
+        {
+          label: "Trust & control",
+          text: "Entra ID app registrations, roles and RBAC access rules are automated and defined as code.",
+        },
+        {
+          label: "Reach",
+          text: "The identity and access automation spans 5+ repositories.",
+        },
+        {
+          label: "Scale",
+          text: "11 Bicep modules provision 15 Azure resource types.",
+        },
+      ],
       points: [
-        "Entra ID app registrations, roles and RBAC defined and provisioned as code",
-        "Terraform used across 5+ repositories",
-        "11 Bicep modules covering 15 Azure resource types",
+        "Automated Entra ID app registrations, roles and RBAC with Terraform",
+        "Provisioned 11 Bicep modules spanning 15 Azure resource types as code",
       ],
     },
     engineer: {
       highlights: [
         "Automated Entra ID app registrations, roles and RBAC with Terraform across 5+ repositories",
         "Provisioned 11 Bicep modules spanning 15 Azure resource types",
+      ],
+      tables: [
+        {
+          title: "Component responsibilities",
+          columns: ["Component", "Responsibility", "From the resume"],
+          rows: [
+            ["Terraform", "Automates Entra ID app registrations, roles and RBAC", "across 5+ repositories"],
+            ["Entra ID app registrations", "Application identities, managed as code", "\"Automated Entra ID app registrations\""],
+            ["Roles and RBAC", "Access control, managed as code", "\"roles and RBAC\""],
+            ["Bicep modules", "Provision Azure resources", "11 Bicep modules spanning 15 Azure resource types"],
+          ],
+          note: "Built only from details stated in the resume; internals beyond these are not published here.",
+        },
       ],
     },
     diagram: {
@@ -536,11 +654,25 @@ export const projects = [
     recruiter: {
       headline:
         "Built a computer-vision model that labels litter pixel by pixel across nine material types, scoring 76.55% mean IoU on held-out photos.",
+      value: [
+        {
+          label: "Real-world use",
+          text: "Produces material-aware waste masks (plastic, paper, metal, glass and more) for sorting, which binary waste-versus-background segmentation cannot provide.",
+        },
+        {
+          label: "Real-world use",
+          text: "The paper names CCTV monitoring, conveyor-belt sorting and environmental surveys as possible deployment pathways, with inference of roughly 15–25 ms per image on a GPU.",
+        },
+        {
+          label: "Rigour",
+          text: "Judged on mean IoU rather than pixel accuracy, because over 90% of pixels are background and a model that finds no litter would still score above 90%.",
+        },
+      ],
       points: [
-        "Plain accuracy is misleading here: typically over 90% of a photo is background, so a model that finds no litter at all would still score above 90%. The project is judged on mean IoU, which penalises missing litter.",
-        "Grouped 60 fine-grained litter labels into 9 recycling-relevant material groups (plastic, paper, metal, glass and more) plus background, because many labels had too few examples to learn from.",
-        "Result: 76.55% mean IoU and 96.42% pixel accuracy on held-out images, at roughly 15–25 ms per image on a GPU.",
-        "Uses named in the paper: CCTV monitoring, conveyor-belt sorting, environmental surveys and citizen-science logging.",
+        "Trained a UNet++ (EfficientNet-B3) model on the TACO dataset that labels litter pixel by pixel.",
+        "Grouped 60 fine-grained litter labels into 9 recycling-relevant material groups plus background, because many labels had too few examples to learn from.",
+        "Countered heavy class imbalance with a weighted Focal-Dice loss and weighted sampling, and benchmarked against a SegFormer-B1 baseline.",
+        "Result: 76.55% mean IoU and 96.42% pixel accuracy on held-out images.",
       ],
     },
     engineer: {

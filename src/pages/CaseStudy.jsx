@@ -7,6 +7,7 @@ import ArchitectureDiagram from "../components/ArchitectureDiagram";
 import BarChart from "../components/BarChart";
 import DataTable from "../components/DataTable";
 import PaperSection from "../components/PaperSection";
+import ValueCards from "../components/ValueCards";
 import Row from "../components/Row";
 import Footer from "../components/Footer";
 import NotFound from "./NotFound";
@@ -250,8 +251,14 @@ function CaseStudyView({ project }) {
               </Section>
             )}
 
+            {rec?.value?.length > 0 && (
+              <Section title={badge === "Investec" ? "Why it was worth it" : "Why it matters"}>
+                <ValueCards items={rec.value} />
+              </Section>
+            )}
+
             {rec?.points?.length > 0 ? (
-              <Section title="What it delivered">
+              <Section title="What I built">
                 <BulletList items={rec.points} />
               </Section>
             ) : (
