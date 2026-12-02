@@ -33,10 +33,10 @@ export default function Navbar() {
       <div className="flex items-center gap-8">
         <Link
           to="/"
-          aria-label="UtkarshFlix home"
+          aria-label="Utkarsh home"
           className={`font-display text-red-600 text-2xl sm:text-3xl tracking-wider ${focusRing}`}
         >
-          UTKARSH<span className="text-white">FLIX</span>
+          UTKARSH
         </Link>
         <nav aria-label="Sections" className="hidden md:flex gap-5 text-sm text-gray-300">
           {LINKS.map((link) => (

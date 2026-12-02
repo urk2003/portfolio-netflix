@@ -1,4 +1,4 @@
-# UtkarshFlix: Netflix-style portfolio
+# Utkarsh: Netflix-style portfolio
 
 Portfolio of Utkarsh Khandelwal (AI Engineer, Investec) presented as a streaming catalogue: a browsable home with rows and rank badges, plus a case-study page for every project.
 
