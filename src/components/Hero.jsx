@@ -1,10 +1,15 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { profile, featured } from "../data/content";
 import { scrollToSection } from "../lib/scrollToSection";
+import { useMode } from "../context/mode";
+import ProfilePhoto from "./ProfilePhoto";
 
 export default function Hero() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const { mode } = useMode();
+  const variant = profile.variants[mode];
+  const featuredVariant = featured.variants[mode];
 
   return (
     <section
@@ -15,14 +20,17 @@ export default function Hero() {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(180,20,20,0.35),_transparent_60%)]" />
       <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-[#141414]/40 to-transparent" />
 
+      {/* No wrapper: the image carries its own positioning, so nothing renders when no photo exists. */}
+      <ProfilePhoto className="absolute right-10 bottom-28 z-10 hidden md:block h-56 w-56 lg:h-72 lg:w-72" />
+
       <div className="relative z-10 px-4 sm:px-10 pb-20 sm:pb-28 max-w-2xl">
-        <p className="text-gray-300 text-sm sm:text-base mb-2 tracking-wide">{profile.title}</p>
+        <p className="text-gray-300 text-sm sm:text-base mb-2 tracking-wide">{variant.eyebrow}</p>
         <h1 className="font-display text-5xl sm:text-7xl mb-4 leading-none">{profile.name}</h1>
-        <p className="text-gray-200 text-base sm:text-lg mb-6">{profile.tagline}</p>
+        <p className="text-gray-200 text-base sm:text-lg mb-6">{variant.tagline}</p>
 
         <div className="flex items-center gap-2 text-sm sm:text-base mb-3 text-gray-300">
-          <span className="text-green-500 font-semibold">{featured.match}</span>
-          <span className="border border-gray-500 px-1 text-xs">{featured.maturity}</span>
+          <span className="text-green-500 font-semibold">{featuredVariant.match}</span>
+          <span className="border border-gray-500 px-1 text-xs">{featuredVariant.maturity}</span>
         </div>
 
         <div className="flex flex-wrap gap-4">

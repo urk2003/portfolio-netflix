@@ -24,6 +24,11 @@ export default function Footer() {
                 LinkedIn — urk2003
               </a>
             </li>
+            <li>
+              <a href={`${import.meta.env.BASE_URL}Utkarsh_Khandelwal_Resume.pdf`} download className="hover:text-white">
+                Resume (PDF)
+              </a>
+            </li>
           </ul>
         </div>
 

@@ -20,6 +20,18 @@ export const profile = {
       detail: "CGPA: 9.79",
     },
   ],
+  variants: {
+    recruiter: {
+      eyebrow: "AI Engineer at Investec",
+      tagline:
+        "Building AI tools that turn days of analyst work into minutes: research lookup from up to a day to 5 seconds, first-draft memos from 2 working days to 30 minutes.",
+    },
+    engineer: {
+      eyebrow: "Agentic AI and platform engineer",
+      tagline:
+        "Agentic graph-RAG on Azure AI Foundry Agents, FastAPI and Neo4j; .NET 10 and React platforms; Terraform and Bicep infrastructure as code.",
+    },
+  },
 };
 
 export const featured = {
@@ -29,7 +41,16 @@ export const featured = {
   maturity: "Investec",
   tags: ["Azure AI Foundry Agents", "FastAPI", "Neo4j", "GraphRAG"],
   description:
-    "An agentic graph-RAG research assistant unifying internal research and SharePoint documents into one analyst workflow at Investec — evidence-linked answers with source citations and auditable tool-call traces, cutting research lookup from a full day to 5 seconds per query.",
+    "An agentic graph-RAG research assistant unifying internal research and SharePoint documents into one analyst workflow at Investec — evidence-linked answers with source citations and auditable tool-call traces, cutting research lookup from up to a full day to 5 seconds per query.",
+  variants: {
+    recruiter: { match: "Research lookup in 5 seconds", maturity: "Investec" },
+    engineer: { match: "GraphRAG on Azure AI Foundry", maturity: "Python · FastAPI · Neo4j" },
+  },
+};
+
+export const rowTitles = {
+  recruiter: { experience: "Continue Building: Investec Projects", projects: "My Projects" },
+  engineer: { experience: "Systems Built at Investec", projects: "Research & Side Projects" },
 };
 
 export const projects = [
@@ -62,23 +83,96 @@ export const projects = [
       { group: "Graph", items: ["Neo4j"] },
       { group: "Delivery", items: ["Podman Compose", "Azure DevOps CI/CD"] },
     ],
-    diagram: {
-      nodes: [
-        { id: "analyst", label: "Analyst", kind: "actor" },
-        { id: "agent", label: "Azure AI Foundry Agent", kind: "service" },
-        { id: "api", label: "FastAPI service", kind: "service" },
-        { id: "graph", label: "Neo4j graph", kind: "data" },
-        { id: "docs", label: "SharePoint + internal research docs", kind: "data" },
-        { id: "answer", label: "Cited answer + tool-call trace", kind: "output" },
-      ],
-      edges: [
-        { from: "analyst", to: "agent", label: "question" },
-        { from: "agent", to: "api", label: "tool call" },
-        { from: "api", to: "graph" },
-        { from: "api", to: "docs" },
-        { from: "agent", to: "answer" },
+    recruiter: {
+      headline:
+        "Cut research lookup from up to a full day of manual searching to 5 seconds per query, with answers analysts can trace back to their sources.",
+      points: [
+        "One place to ask questions across internal research and SharePoint documents",
+        "Every answer comes with source citations, so analysts can check the evidence",
+        "An auditable record of the tool calls behind each answer",
+        "Shipped through an automated build-and-deploy pipeline",
       ],
     },
+    engineer: {
+      highlights: [
+        "Agentic graph-RAG research assistant built with Azure AI Foundry Agents, FastAPI and Neo4j",
+        "Unifies internal research and SharePoint documents into one analyst workflow",
+        "Returns evidence-linked answers with source citations and auditable tool-call traces",
+        "Prompts refactored into reusable schema-injected templates",
+        "Adopted async database sessions",
+        "Containerised with Podman Compose and shipped via an Azure DevOps CI/CD pipeline",
+      ],
+    },
+    diagram: {
+      nodes: [
+        { id: "analyst", label: "Analyst asks a question", kind: "actor" },
+        { id: "assistant", label: "AI research assistant", kind: "service" },
+        { id: "docs", label: "Research docs + SharePoint", kind: "data" },
+        { id: "answer", label: "Cited answer + audit trail", kind: "output" },
+      ],
+      edges: [
+        { from: "analyst", to: "assistant" },
+        { from: "assistant", to: "docs", label: "searches" },
+        { from: "assistant", to: "answer" },
+      ],
+    },
+    diagramDeep: [
+      {
+        title: "Ask a question",
+        nodes: [
+          { id: "analyst", label: "Analyst", kind: "actor" },
+          { id: "templates", label: "Schema-injected prompts", kind: "data" },
+          { id: "agent", label: "Foundry Agent + tool calling", kind: "service" },
+        ],
+        edges: [
+          { from: "analyst", to: "agent", label: "question" },
+          { from: "templates", to: "agent", label: "prompts" },
+        ],
+      },
+      {
+        title: "Gather sources",
+        nodes: [
+          { id: "handoff", label: "Agent tool call", kind: "data" },
+          { id: "api", label: "FastAPI (async DB sessions)", kind: "service" },
+          { id: "graph", label: "Neo4j graph", kind: "data" },
+          { id: "sharepoint", label: "SharePoint documents", kind: "data" },
+          { id: "internal", label: "Internal research docs", kind: "data" },
+        ],
+        edges: [
+          { from: "handoff", to: "api" },
+          { from: "api", to: "graph" },
+          { from: "sharepoint", to: "graph", label: "unified" },
+          { from: "internal", to: "graph", label: "unified" },
+        ],
+      },
+      {
+        title: "Answer with evidence",
+        nodes: [
+          { id: "handoff", label: "Retrieved evidence", kind: "data" },
+          { id: "citations", label: "Source citations", kind: "output" },
+          { id: "trace", label: "Tool-call trace", kind: "output" },
+          { id: "answer", label: "Cited answer", kind: "output" },
+        ],
+        edges: [
+          { from: "handoff", to: "citations" },
+          { from: "handoff", to: "trace" },
+          { from: "citations", to: "answer" },
+          { from: "trace", to: "answer" },
+        ],
+      },
+      {
+        title: "Ship it",
+        nodes: [
+          { id: "handoff", label: "Iris stack", kind: "data" },
+          { id: "podman", label: "Podman Compose", kind: "service" },
+          { id: "devops", label: "Azure DevOps CI/CD", kind: "service" },
+        ],
+        edges: [
+          { from: "handoff", to: "podman", label: "containerised" },
+          { from: "podman", to: "devops", label: "shipped" },
+        ],
+      },
+    ],
   },
   {
     id: "pcm",
@@ -95,7 +189,7 @@ export const projects = [
       {
         kind: "beforeAfter",
         label: "First-draft memo",
-        before: { value: 2, unit: "days" },
+        before: { value: 2, unit: "working days" },
         after: { value: 30, unit: "minutes" },
       },
       { kind: "stat", label: "API endpoints", value: 13 },
@@ -107,19 +201,71 @@ export const projects = [
       { group: "Models", items: ["GPT-4o", "GPT-5-mini"] },
       { group: "Identity & output", items: ["Entra ID SSO", "DOCX export"] },
     ],
+    recruiter: {
+      headline: "Cut first-draft private-credit memo preparation from 2 working days to 30 minutes.",
+      points: [
+        "Drafts arrive with citations, so reviewers can see where each claim comes from",
+        "Secure company sign-in (Entra ID single sign-on)",
+        "Drafts export to a Word document (DOCX)",
+        "Delivered as a full platform: a web app on top of a .NET 10 API with 13 endpoints and 25 services",
+      ],
+    },
+    engineer: {
+      highlights: [
+        "Architected a .NET 10 API with 13 endpoints and 25 services",
+        "React front end",
+        "Orchestrates GPT-4o / GPT-5-mini to draft cited private-credit memos",
+        "Entra ID SSO and DOCX export",
+      ],
+    },
     diagram: {
       nodes: [
-        { id: "ui", label: "React front end", kind: "service" },
-        { id: "api", label: ".NET 10 API", kind: "service" },
+        { id: "signin", label: "Secure sign-in (SSO)", kind: "actor" },
+        { id: "ui", label: "Web app", kind: "service" },
+        { id: "api", label: "Memo platform API", kind: "service" },
         { id: "llm", label: "GPT-4o / GPT-5-mini", kind: "service" },
-        { id: "memo", label: "Cited memo (DOCX export)", kind: "output" },
+        { id: "memo", label: "Cited memo draft (DOCX)", kind: "output" },
       ],
       edges: [
+        { from: "signin", to: "ui" },
         { from: "ui", to: "api" },
         { from: "api", to: "llm" },
         { from: "llm", to: "memo" },
       ],
     },
+    diagramDeep: [
+      {
+        title: "Request and sign-in",
+        nodes: [
+          { id: "ui", label: "React front end", kind: "service" },
+          { id: "sso", label: "Entra ID SSO", kind: "service" },
+          { id: "api", label: ".NET 10 API (13 endpoints)", kind: "service" },
+        ],
+        edges: [
+          { from: "ui", to: "sso", label: "sign-in" },
+          { from: "sso", to: "api" },
+        ],
+      },
+      {
+        title: "Draft the memo",
+        nodes: [
+          { id: "handoff", label: "Authenticated API request", kind: "data" },
+          { id: "services", label: "25 services", kind: "service" },
+          { id: "gpt4o", label: "GPT-4o", kind: "service" },
+          { id: "mini", label: "GPT-5-mini", kind: "service" },
+          { id: "memo", label: "Cited memo draft", kind: "output" },
+          { id: "docx", label: "DOCX export", kind: "output" },
+        ],
+        edges: [
+          { from: "handoff", to: "services" },
+          { from: "services", to: "gpt4o", label: "orchestrates" },
+          { from: "services", to: "mini" },
+          { from: "gpt4o", to: "memo" },
+          { from: "mini", to: "memo" },
+          { from: "memo", to: "docx" },
+        ],
+      },
+    ],
   },
   {
     id: "transcribe",
@@ -142,6 +288,71 @@ export const projects = [
       { group: "Speech & language", items: ["MAI-Transcribe", "LLM post-processing"] },
       { group: "Export", items: ["Word/PDF export"] },
     ],
+    recruiter: {
+      headline: "Replaced paid transcription subscriptions, saving $6,116+ per year across 30+ analysts.",
+      points: [
+        "Turns recordings into speaker-labelled, timestamped transcripts",
+        "Exports to Word or PDF",
+        "Runs as a desktop application",
+        "Backed by 222 automated tests",
+      ],
+    },
+    engineer: {
+      highlights: [
+        "PyQt6 desktop application",
+        "Speech-to-text with MAI-Transcribe, producing speaker-labelled, timestamped transcripts",
+        "LLM post-processing of the transcript",
+        "Word and PDF export",
+        "222 automated tests",
+      ],
+    },
+    diagram: {
+      nodes: [
+        { id: "audio", label: "Audio recording", kind: "data" },
+        { id: "app", label: "Desktop app", kind: "service" },
+        { id: "stt", label: "Speech-to-text", kind: "service" },
+        { id: "transcript", label: "Speaker-labelled transcript", kind: "output" },
+        { id: "export", label: "Word / PDF", kind: "output" },
+      ],
+      edges: [
+        { from: "audio", to: "app" },
+        { from: "app", to: "stt" },
+        { from: "stt", to: "transcript" },
+        { from: "transcript", to: "export" },
+      ],
+    },
+    diagramDeep: [
+      {
+        title: "Record and transcribe",
+        nodes: [
+          { id: "analyst", label: "Analyst", kind: "actor" },
+          { id: "audio", label: "Audio recording", kind: "data" },
+          { id: "app", label: "PyQt6 desktop app", kind: "service" },
+          { id: "mai", label: "MAI-Transcribe", kind: "service" },
+        ],
+        edges: [
+          { from: "analyst", to: "app" },
+          { from: "audio", to: "app" },
+          { from: "app", to: "mai" },
+        ],
+      },
+      {
+        title: "Polish and export",
+        nodes: [
+          { id: "handoff", label: "Raw transcription", kind: "data" },
+          { id: "llm", label: "LLM post-processing", kind: "service" },
+          { id: "transcript", label: "Speaker-labelled transcript", kind: "output" },
+          { id: "word", label: "Word export", kind: "output" },
+          { id: "pdf", label: "PDF export", kind: "output" },
+        ],
+        edges: [
+          { from: "handoff", to: "llm" },
+          { from: "llm", to: "transcript" },
+          { from: "transcript", to: "word" },
+          { from: "transcript", to: "pdf" },
+        ],
+      },
+    ],
   },
   {
     id: "drhp",
@@ -157,8 +368,8 @@ export const projects = [
     stats: [
       {
         kind: "beforeAfter",
-        label: "Extraction time (2-3 days before)",
-        before: { prefix: "up to ", value: 3, unit: "days" },
+        label: "Extraction time",
+        before: { prefix: "2–", value: 3, unit: "days" },
         after: { value: 30, unit: "minutes" },
       },
       { kind: "stat", label: "Pages per prospectus", value: 400 },
@@ -167,6 +378,54 @@ export const projects = [
       { group: "Vision", items: ["Azure AI Foundry Vision"] },
       { group: "PDF parsing", items: ["pdfplumber"] },
       { group: "Approach", items: ["Document AI"] },
+    ],
+    recruiter: {
+      headline:
+        "Cut extraction of tables, charts and infographics from IPO prospectuses from 2–3 days to 30 minutes.",
+      points: [
+        "Works on prospectuses of around 400 pages",
+        "Automatically finds tables, charts and infographics in the document",
+        "Turns days of manual extraction into a half-hour job",
+      ],
+    },
+    engineer: {
+      highlights: [
+        "Document-AI pipeline over 400-page IPO prospectuses (DRHP)",
+        "Detects tables, charts and infographics with Azure AI Foundry vision models and pdfplumber",
+        "Cut extraction from 2–3 days to 30 minutes",
+      ],
+    },
+    diagram: {
+      nodes: [
+        { id: "pdf", label: "400-page prospectus", kind: "data" },
+        { id: "ai", label: "AI vision models", kind: "service" },
+        { id: "found", label: "Tables, charts, infographics", kind: "data" },
+        { id: "excel", label: "Excel output", kind: "output" },
+      ],
+      edges: [
+        { from: "pdf", to: "ai" },
+        { from: "ai", to: "found", label: "detects" },
+        { from: "found", to: "excel" },
+      ],
+    },
+    diagramDeep: [
+      {
+        title: "Extract from the prospectus",
+        nodes: [
+          { id: "pdf", label: "400-page prospectus", kind: "data" },
+          { id: "plumber", label: "pdfplumber", kind: "service" },
+          { id: "vision", label: "Azure AI Foundry vision", kind: "service" },
+          { id: "found", label: "Tables, charts, infographics", kind: "data" },
+          { id: "excel", label: "Excel output", kind: "output" },
+        ],
+        edges: [
+          { from: "pdf", to: "plumber" },
+          { from: "pdf", to: "vision" },
+          { from: "plumber", to: "found" },
+          { from: "vision", to: "found" },
+          { from: "found", to: "excel" },
+        ],
+      },
     ],
   },
   {
@@ -189,29 +448,293 @@ export const projects = [
       { group: "Infrastructure as Code", items: ["Terraform", "Bicep"] },
       { group: "Identity & access", items: ["Entra ID", "RBAC"] },
     ],
+    recruiter: {
+      headline:
+        "Automated cloud identity and access setup as code across 5+ repositories, plus 11 Bicep modules spanning 15 Azure resource types.",
+      points: [
+        "Entra ID app registrations, roles and RBAC defined and provisioned as code",
+        "Terraform used across 5+ repositories",
+        "11 Bicep modules covering 15 Azure resource types",
+      ],
+    },
+    engineer: {
+      highlights: [
+        "Automated Entra ID app registrations, roles and RBAC with Terraform across 5+ repositories",
+        "Provisioned 11 Bicep modules spanning 15 Azure resource types",
+      ],
+    },
+    diagram: {
+      nodes: [
+        { id: "code", label: "Infrastructure code", kind: "data" },
+        { id: "identity", label: "Identity setup (Terraform)", kind: "service" },
+        { id: "access", label: "Apps, roles, RBAC", kind: "output" },
+        { id: "cloud", label: "Cloud setup (Bicep)", kind: "service" },
+        { id: "resources", label: "15 Azure resource types", kind: "output" },
+      ],
+      edges: [
+        { from: "code", to: "identity" },
+        { from: "identity", to: "access" },
+        { from: "code", to: "cloud" },
+        { from: "cloud", to: "resources" },
+      ],
+    },
+    diagramDeep: [
+      {
+        title: "Infrastructure as code",
+        nodes: [
+          { id: "repos", label: "5+ repositories", kind: "data" },
+          { id: "terraform", label: "Terraform", kind: "service" },
+          { id: "access", label: "Entra ID apps, roles, RBAC", kind: "output" },
+          { id: "bicep", label: "11 Bicep modules", kind: "service" },
+          { id: "resources", label: "15 Azure resource types", kind: "output" },
+        ],
+        edges: [
+          { from: "repos", to: "terraform" },
+          { from: "terraform", to: "access" },
+          { from: "bicep", to: "resources", label: "provisions" },
+        ],
+      },
+    ],
   },
   {
     id: "waste-segmentation",
     title: "Multi-Class Waste Segmentation",
-    year: "2024–26",
+    year: "MCA, VJTI",
     badge: "MCA Seminar, VJTI",
     tagline: "10-class litter segmentation on the TACO dataset.",
     tags: ["PyTorch", "Computer Vision", "UNet++", "Semantic Segmentation"],
     description:
-      "Semantic segmentation of litter imagery on the TACO dataset. Trained a UNet++ (EfficientNet-B3) model for 10-class semantic segmentation, reaching 76.55% mIoU and 96.42% pixel accuracy.",
+      "Semantic segmentation of litter imagery on the TACO dataset, written up as a paper with co-author Dr. Sonali Ajankar (VJTI). Trained a UNet++ (EfficientNet-B3) model for 10-class semantic segmentation (nine waste supercategories plus Background), reaching 76.55% mIoU and 96.42% pixel accuracy on a held-out validation set.",
     bullets: [
       "Tackled class imbalance with weighted Focal-Dice loss and weighted sampling",
       "Benchmarked against a SegFormer-B1 baseline",
+      "Consolidated 60 fine-grained TACO categories into 9 recycling-relevant supercategories plus Background",
+      "Single-image inference of roughly 15–25 ms on GPU",
     ],
     stats: [
       { kind: "stat", label: "Mean IoU (mIoU)", value: 76.55, suffix: "%" },
       { kind: "stat", label: "Pixel accuracy", value: 96.42, suffix: "%" },
-      { kind: "stat", label: "Classes", value: 10 },
+      {
+        kind: "beforeAfter",
+        label: "Label space",
+        before: { value: 60, unit: "fine-grained classes" },
+        after: { value: 9, unit: "supercategories" },
+      },
+      { kind: "stat", label: "Training images", value: 1215, prefix: "~" },
+      { kind: "stat", label: "Inference per image (GPU)", value: 25, prefix: "~15–", suffix: " ms" },
+      { kind: "stat", label: "Classes (incl. Background)", value: 10 },
     ],
     stack: [
-      { group: "Framework", items: ["PyTorch"] },
-      { group: "Models", items: ["UNet++ (EfficientNet-B3)", "SegFormer-B1 baseline"] },
-      { group: "Loss", items: ["Focal-Dice loss"] },
+      { group: "Framework", items: ["PyTorch", "segmentation_models_pytorch"] },
+      { group: "Model", items: ["UNet++", "EfficientNet-B3"] },
+      { group: "Data", items: ["TACO", "pycocotools", "Albumentations", "OpenCV"] },
+      {
+        group: "Training",
+        items: ["AdamW", "OneCycleLR", "AMP", "WeightedRandomSampler", "Weighted Focal-Dice loss"],
+      },
+    ],
+    recruiter: {
+      headline:
+        "Built a computer-vision model that labels litter pixel by pixel across nine material types, scoring 76.55% mean IoU on held-out photos.",
+      points: [
+        "Plain accuracy is misleading here: typically over 90% of a photo is background, so a model that finds no litter at all would still score above 90%. The project is judged on mean IoU, which penalises missing litter.",
+        "Grouped 60 fine-grained litter labels into 9 recycling-relevant material groups (plastic, paper, metal, glass and more) plus background, because many labels had too few examples to learn from.",
+        "Result: 76.55% mean IoU and 96.42% pixel accuracy on held-out images, at roughly 15–25 ms per image on a GPU.",
+        "Uses named in the paper: CCTV monitoring, conveyor-belt sorting, environmental surveys and citizen-science logging.",
+      ],
+    },
+    engineer: {
+      highlights: [
+        "UNet++ from segmentation_models_pytorch with an ImageNet-pretrained EfficientNet-B3 encoder: 512 × 512 RGB in, 10-channel logits out through a 1 × 1 head, about 15M trainable parameters",
+        "Weighted Focal-Dice loss (focal γ = 2.0, 0.4 Focal / 0.6 Dice) with inverse-frequency class weights; Dice averaged over waste classes only",
+        "AdamW with OneCycleLR, AMP (GradScaler), and gradient accumulation (4 × 8 = effective batch 32), plus a WeightedRandomSampler for class balance",
+        "COCO polygons rasterised to masks with pycocotools; Albumentations augmentation includes sun flare, shadow, fog, motion blur and ISO noise to mimic outdoor CCTV conditions",
+        "Best checkpoint at epoch 59: 76.55% mIoU, 96.42% pixel accuracy, train/val loss 0.301 / 0.359",
+        "Python 3.10, PyTorch 2.0, segmentation_models_pytorch 0.3.3, single NVIDIA GPU, fixed seed 42",
+      ],
+      decisions: [
+        {
+          title: "Loss design mattered more than architecture",
+          body: "UNet++ improves on U-Net through richer skip aggregation, but the more decisive choice was the loss. The Focal term suppresses the gradient dominance of easy background pixels, while the Dice term stops the model reaching a low loss by predicting large correct background regions.",
+        },
+        {
+          title: "Dice excludes Background",
+          body: "The Dice component is averaged across waste classes only. Including Background would let the model earn a low Dice loss by correctly predicting large background regions.",
+        },
+        {
+          title: "Cross-entropy alone was not enough",
+          body: "Informal ablations showed pure cross-entropy training produces near-zero Waste IoU on this heavily imbalanced data, which is why the hybrid Focal-Dice loss was used.",
+        },
+        {
+          title: "Dice weight held at 0.6",
+          body: "Increasing the Dice weight beyond roughly 0.7 introduced training instability from noisier region-level gradients, so the loss uses 0.4 Focal and 0.6 Dice.",
+        },
+        {
+          title: "EfficientNet-B3 over heavier encoders",
+          body: "Its lower parameter count relative to ResNet-50 or ResNet-101 reduces overfitting risk on a 1,215-image training set. Its squeeze-and-excitation blocks recalibrate features per channel, and its five-stage encoder provides more skip levels than the four-stage ResNet family for finer multi-scale fusion in the UNet++ decoder.",
+        },
+        {
+          title: "Consolidate 60 labels into 9 supercategories",
+          body: "Training 60 categories from 1,215 images is not viable: categories such as batteries, shoes and rope appear too infrequently to learn reliably. Material type also determines the recycling stream in practice, so the 60 labels collapse into nine material supercategories plus Background.",
+        },
+        {
+          title: "Sampler weights from the rarest class",
+          body: "A WeightedRandomSampler weights each training image by the inverse pixel frequency of the rarest waste class it contains, so each batch holds a more balanced mix of supercategories.",
+        },
+        {
+          title: "Nearest-neighbour for masks",
+          body: "Masks are resized with nearest-neighbour interpolation (images use bilinear) so fractional class indices cannot corrupt labels. At inference the predicted mask is upsampled to the original resolution with nearest-neighbour to avoid blurring class boundaries.",
+        },
+      ],
+      limits: [
+        "Objects smaller than roughly 30 pixels on a side are often missed, because of encoder downsampling at the bottleneck",
+        "Boundary over-segmentation, a known property of Dice-trained models",
+        "Small training set (about 1,215 images) with class imbalance; the roughly 135-image validation set makes per-epoch IoU noisy",
+        "Annotation noise in TACO caps achievable mIoU regardless of model capacity",
+        "No instance-level separation: semantic masks give no per-object masks or counts",
+        "No temporal consistency in frame-by-frame video inference",
+        "Next: a larger backbone (EfficientNet-B5, ConvNeXt or a SegFormer encoder) for small objects via global self-attention and higher spatial resolution",
+        "Next: a boundary-aware loss term, computed from the distance transform of the ground-truth boundary mask",
+        "Next: INT8 quantisation targeting sub-30 ms inference on edge GPUs such as NVIDIA Jetson",
+        "Next: instance segmentation with Mask2Former for per-object masks and counts",
+      ],
+      bars: [
+        {
+          title: "Original TACO categories per supercategory",
+          caption: "60 original labels consolidated into 9 supercategories plus Background",
+          unit: "labels",
+          items: [
+            { label: "Plastic", value: 23, detail: "Bottles, caps, bags, wrappers, film, straws, cups, foam" },
+            { label: "Paper", value: 11, detail: "Normal paper, cartons, toilet paper, blister packs" },
+            { label: "Metal", value: 8, detail: "Drink/food cans, pop tabs, foil, bottle caps" },
+            { label: "Glass", value: 3, detail: "Glass bottles, glass jars, broken glass" },
+            { label: "Cigarette", value: 3, detail: "Cigarette butts" },
+            { label: "Bio/Food", value: 2, detail: "Food waste, biodegradable waste" },
+            { label: "Other/Textile", value: 4, detail: "Rope and strings, shoe, clothing, miscellaneous" },
+            { label: "Hazardous", value: 1, detail: "Battery" },
+            { label: "Unlabelled", value: 5, detail: "Unlabelled litter annotations" },
+          ],
+        },
+      ],
+      tables: [
+        {
+          title: "Training hyperparameters",
+          columns: ["Hyperparameter", "Value"],
+          rows: [
+            ["Optimiser", "AdamW"],
+            ["Base learning rate", "1 × 10⁻⁴"],
+            ["Max learning rate (OneCycleLR)", "3 × 10⁻⁴"],
+            ["Weight decay", "1 × 10⁻²"],
+            ["LR schedule", "OneCycleLR (1-cycle policy)"],
+            ["Focal loss γ", "2.0"],
+            ["Loss weight α (Focal)", "0.4"],
+            ["Loss weight 1−α (Dice)", "0.6"],
+            ["Physical batch size", "4"],
+            ["Gradient accumulation steps", "8"],
+            ["Effective batch size", "32"],
+            ["Sampler", "WeightedRandomSampler"],
+            ["Early stopping / target mIoU", "≥ 0.70 (break)"],
+            ["Mixed precision", "AMP (GradScaler)"],
+            ["Encoder weights", "ImageNet"],
+            ["Input resolution", "512 × 512"],
+            ["Random seed", "42"],
+          ],
+          note: "Best mIoU reached at epoch 59.",
+        },
+        {
+          title: "Comparison with prior TACO segmentation work",
+          columns: ["Method", "Task", "Architecture", "Classes", "Metric", "Score"],
+          rows: [
+            ["Proença & Simões (2020)", "Instance seg.", "Mask R-CNN (ResNet-50 FPN)", "10", "AP (ratio score) †", "19.4 ± 1.5"],
+            ["Kozodaev et al. (2021)", "Instance seg.", "Mask R-CNN (ResNet-50 FPN)", "10", "AP@IoU[0.50] †", "27.0%"],
+            ["Wang et al. (2020)", "Binary semantic seg.", "DeepLabv3-ML (ResNet-101)", "2", "mIoU ‡", "92.90%"],
+            ["This work", "Multi-class semantic seg.", "UNet++ (EfficientNet-B3)", "10", "mIoU", "76.55%"],
+            ["This work", "Multi-class semantic seg.", "UNet++ (EfficientNet-B3)", "10", "Pixel accuracy", "96.42%"],
+          ],
+          note: "† AP is instance-level average precision; it is not directly comparable to semantic mIoU. ‡ Two-class (waste vs. background) mIoU; not comparable to 10-class mIoU. The 76.55% is computed over 10 classes including a dominant background, so a direct numerical comparison with a two-class mIoU is not meaningful; the paper's point is that binary segmentation cannot separate plastic from metal from glass.",
+        },
+      ],
+    },
+    diagram: {
+      nodes: [
+        { id: "photos", label: "Litter photos (TACO)", kind: "data" },
+        { id: "prep", label: "Clean up + group labels", kind: "service" },
+        { id: "train", label: "Train segmentation model", kind: "service" },
+        { id: "eval", label: "Score on held-out photos", kind: "service" },
+        { id: "map", label: "Pixel-level waste map", kind: "output" },
+      ],
+      edges: [
+        { from: "photos", to: "prep" },
+        { from: "prep", to: "train" },
+        { from: "train", to: "eval" },
+        { from: "train", to: "map" },
+      ],
+    },
+    diagramDeep: [
+      {
+        title: "Prepare the data",
+        nodes: [
+          { id: "taco", label: "TACO images + COCO polygons", kind: "data" },
+          { id: "verify", label: "File verification (~1,350)", kind: "service" },
+          { id: "masks", label: "Masks via pycocotools", kind: "service" },
+          { id: "consolidate", label: "Consolidate 60 → 9 classes", kind: "service" },
+        ],
+        edges: [
+          { from: "taco", to: "verify" },
+          { from: "verify", to: "masks" },
+          { from: "masks", to: "consolidate" },
+        ],
+      },
+      {
+        title: "Shape the batches",
+        nodes: [
+          { id: "handoff", label: "Class-consolidated masks", kind: "data" },
+          { id: "resize", label: "512×512 + ImageNet norm", kind: "service" },
+          { id: "split", label: "90:10 train/val split", kind: "service" },
+          { id: "augment", label: "Augment (Albumentations)", kind: "service" },
+          { id: "sampler", label: "WeightedRandomSampler", kind: "service" },
+          { id: "val", label: "Validation: resize + norm", kind: "data" },
+        ],
+        edges: [
+          { from: "handoff", to: "resize" },
+          { from: "resize", to: "split" },
+          { from: "split", to: "augment", label: "train" },
+          { from: "augment", to: "sampler" },
+          { from: "split", to: "val", label: "validation" },
+        ],
+      },
+      {
+        title: "Train the model",
+        nodes: [
+          { id: "handoff", label: "Balanced training batches", kind: "data" },
+          { id: "encoder", label: "EfficientNet-B3 encoder", kind: "service" },
+          { id: "decoder", label: "UNet++ decoder + 1×1 head", kind: "service" },
+          { id: "loss", label: "Weighted Focal-Dice loss", kind: "service" },
+          { id: "optim", label: "AdamW + OneCycleLR (AMP)", kind: "service" },
+        ],
+        edges: [
+          { from: "handoff", to: "encoder" },
+          { from: "encoder", to: "decoder" },
+          { from: "decoder", to: "loss" },
+          { from: "loss", to: "optim" },
+        ],
+      },
+      {
+        title: "Evaluate and infer",
+        nodes: [
+          { id: "handoff", label: "Trained checkpoint", kind: "data" },
+          { id: "eval", label: "mIoU + pixel accuracy", kind: "output" },
+          { id: "softmax", label: "Softmax + argmax", kind: "service" },
+          { id: "upsample", label: "Nearest-neighbour upsample", kind: "service" },
+          { id: "overlay", label: "Colour overlay", kind: "output" },
+        ],
+        edges: [
+          { from: "handoff", to: "eval" },
+          { from: "handoff", to: "softmax" },
+          { from: "softmax", to: "upsample" },
+          { from: "upsample", to: "overlay" },
+        ],
+      },
     ],
   },
 ];
@@ -251,19 +774,16 @@ export const responsibilities = [
   {
     id: "cr",
     title: "Class Representative, MCA, VJTI",
-    year: "2024",
     description: "Liaison for 60+ students on scheduling and administration.",
   },
   {
     id: "tp",
     title: "Committee Member, Training & Placement Cell, VJTI",
-    year: "2024",
     description: "Campus recruitment for 60+ students.",
   },
   {
     id: "debate",
     title: "Department Coordinator, Debate & Literary Arts Club, VJTI",
-    year: "2023",
     description: "4 inter-college events, 10+ volunteers.",
   },
 ];

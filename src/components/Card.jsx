@@ -1,4 +1,7 @@
+import { useMode } from "../context/mode";
+
 export default function Card({ item, onSelect }) {
+  const { isEngineer } = useMode();
   const hasRank = typeof item.rank === "number";
 
   const card = (
@@ -15,13 +18,21 @@ export default function Card({ item, onSelect }) {
           {item.title}
         </h3>
         <p className="text-xs text-gray-400">{item.year}</p>
-        <div className="mt-2 flex flex-wrap gap-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          {item.tags.slice(0, 2).map((tag) => (
-            <span key={tag} className="text-[10px] bg-white/10 text-gray-200 px-1.5 py-0.5 rounded">
-              {tag}
-            </span>
-          ))}
-        </div>
+        {isEngineer ? (
+          <div className="mt-2 flex flex-wrap gap-1 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300">
+            {(item.tags ?? []).slice(0, 2).map((tag) => (
+              <span key={tag} className="text-[10px] bg-white/10 text-gray-200 px-1.5 py-0.5 rounded">
+                {tag}
+              </span>
+            ))}
+          </div>
+        ) : (
+          item.recruiter?.headline && (
+            <p className="mt-2 text-[11px] leading-snug text-gray-200 line-clamp-2 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300">
+              {item.recruiter.headline}
+            </p>
+          )
+        )}
       </div>
     </button>
   );

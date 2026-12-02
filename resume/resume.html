@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Utkarsh Rajesh Khandelwal - Resume</title>
+<style>
+  /* CMU Serif (Computer Modern Unicode), SIL OFL licence; from the npm package "computer-modern". */
+  @font-face { font-family: "CMU Serif"; font-style: normal; font-weight: 400; src: url("fonts/cmu-serif-500-roman.woff2") format("woff2"); }
+  @font-face { font-family: "CMU Serif"; font-style: italic; font-weight: 400; src: url("fonts/cmu-serif-500-italic.woff2") format("woff2"); }
+  @font-face { font-family: "CMU Serif"; font-style: normal; font-weight: 700; src: url("fonts/cmu-serif-700-roman.woff2") format("woff2"); }
+  @font-face { font-family: "CMU Serif"; font-style: italic; font-weight: 700; src: url("fonts/cmu-serif-700-italic.woff2") format("woff2"); }
+
+  @page { size: Letter; margin: 0; }
+
+  :root { --link: #1a7a9a; --accent: #1a6f95; }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    font-family: "CMU Serif", "Latin Modern Roman", "Times New Roman", serif;
+    font-size: 10pt;
+    line-height: 1.17;
+    color: #000;
+    width: 8.5in;
+    height: 11in;
+    overflow: hidden;
+    padding: 0.42in 0.56in 0 0.55in;
+  }
+  a { color: var(--link); text-decoration: none; }
+  b, strong { font-weight: 700; }
+
+  .row { display: flex; justify-content: space-between; align-items: baseline; }
+  .row > .r { text-align: right; white-space: nowrap; }
+
+  header { display: flex; justify-content: space-between; align-items: flex-start; }
+  header .name { font-size: 14.6pt; font-weight: 700; line-height: 1.1; }
+  header .right { text-align: right; }
+
+  h2 {
+    font-size: 10.5pt;
+    font-weight: 400;
+    font-variant: small-caps;
+    letter-spacing: 0.01em;
+    margin: 6.5pt 0 3pt;
+    padding-bottom: 0;
+    border-bottom: 0.6pt solid #000;
+    line-height: 1.15;
+  }
+  h2.first { margin-top: 8pt; }
+
+  .item { margin-top: 3.2pt; }
+  .item .bul { display: inline-block; width: 11pt; }
+  .it { font-style: italic; }
+  .sub { padding-left: 0.2in; }
+  .item-body { padding-left: 11pt; }
+  .item-body.noindent { padding-left: 0; }
+  .item-head { margin-left: 0; }
+  .item-head .bul { position: relative; }
+
+  .proj { margin-top: 4pt; padding-left: 11pt; }
+  .proj .t { color: var(--accent); font-weight: 700; }
+  .proj .d { font-style: italic; font-size: 8.6pt; }
+
+  ul.dash { list-style: none; margin: 0; padding: 0 0 0 20pt; }
+  ul.dash li { position: relative; padding-left: 11pt; }
+  ul.dash li::before { content: "\2013"; position: absolute; left: 0; }
+
+  .skills { padding-left: 11pt; margin-top: 3pt; }
+  .skills div { padding-left: 0; }
+  .skills .hang { padding-left: 0; }
+
+  ul.dot { list-style: none; margin: 3pt 0 0; padding: 0; }
+  ul.dot li { position: relative; padding-left: 11pt; }
+  ul.dot li::before { content: "\2022"; position: absolute; left: 0; }
+
+  .ed { margin-top: 3.6pt; }
+  .ed .bul, .ex .bul { position: absolute; left: 0; }
+  .ed, .ex { position: relative; padding-left: 11pt; }
+  .small { font-size: 8.8pt; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="name">Utkarsh Rajesh Khandelwal</div>
+    <div>AI Engineer, Investec</div>
+    <div>Master of Computer Applications</div>
+    <div>Veermata Jijabai Technological Institute, Mumbai</div>
+  </div>
+  <div class="right">
+    <div>+91-8624030575</div>
+    <div><a href="mailto:officialutkarshk1@gmail.com">officialutkarshk1@gmail.com</a></div>
+    <div><a href="https://github.com/urk2003">github.com/urk2003</a></div>
+    <div><a href="https://linkedin.com/in/urk2003">linkedin.com/in/urk2003</a></div>
+    <div><a href="https://urk2003.github.io/portfolio-netflix/">urk2003.github.io/portfolio-netflix</a></div>
+  </div>
+</header>
+
+<h2 class="first">Education</h2>
+<div class="ed"><span class="bul">&bull;</span>
+  <div class="row"><b>Veermata Jijabai Technological Institute (VJTI)</b><span class="r it">2024 &ndash; 2026</span></div>
+  <div class="row"><span class="it">Master of Computer Applications (MCA)</span><span class="r">CGPA: 8.21</span></div>
+</div>
+<div class="ed"><span class="bul">&bull;</span>
+  <div class="row"><b>Institute of Management &amp; Research (IMR), Jalgaon</b><span class="r it">2021 &ndash; 2024</span></div>
+  <div class="row"><span class="it">Bachelor of Computer Applications (BCA)</span><span class="r">CGPA: 9.79</span></div>
+</div>
+
+<h2>Experience</h2>
+<div class="ex" style="margin-top:3.6pt"><span class="bul">&bull;</span>
+  <div class="row"><b>Investec</b><span class="r it">Jan 2026 &ndash; Present</span></div>
+  <div class="row"><span class="it">AI Engineer, Private Companies Marketing</span><span class="r">Mumbai</span></div>
+</div>
+
+<div class="proj"><span class="t">Iris &ndash; Investment Research Intelligence</span> <span class="d">&ndash; Agentic Graph-RAG Assistant</span></div>
+<ul class="dash">
+  <li>Built an <b>agentic graph-RAG</b> research assistant with <b>Azure AI Foundry Agents</b>, <b>FastAPI</b> and <b>Neo4j</b>, unifying internal research and <b>SharePoint</b> documents into one analyst workflow.</li>
+  <li>Returned evidence-linked answers with <b>source citations</b> and auditable <b>tool-call traces</b>, cutting research lookup from up to a full day of manual searching to <b>5 seconds</b> per query.</li>
+  <li>Refactored prompts into reusable <b>schema-injected templates</b>, adopted <b>async database sessions</b>, containerised the stack with <b>Podman Compose</b> and shipped it via an <b>Azure DevOps CI/CD</b> pipeline.</li>
+</ul>
+
+<div class="proj" style="margin-top:7pt"><span class="t">PCM Research AI</span> <span class="d">&ndash; LLM Private-Credit Memo Platform</span></div>
+<ul class="dash">
+  <li>Architected a <b>.NET 10</b> API (13 endpoints, 25 services) with a <b>React</b> front end, orchestrating <b>GPT-4o / <span style="white-space:nowrap">GPT-5-mini</span></b> to draft cited private-credit memos with <b>Entra ID</b> SSO and DOCX export.</li>
+  <li>Reduced first-draft memo preparation from <b>2 working days to 30 minutes</b>.</li>
+</ul>
+
+<div class="proj" style="margin-top:7pt"><span class="t">Transcribe AI</span> <span class="d">&ndash; Speech-to-Text Desktop Application</span></div>
+<ul class="dash">
+  <li>Developed a <b>PyQt6</b> app producing <b>speaker-labelled</b>, timestamped transcripts with <b>MAI-Transcribe</b> and <b>LLM post-processing</b>, with Word/PDF export and <b>222 automated tests</b>.</li>
+  <li>Eliminated <b>$6,116+ per year</b> in transcription subscription costs across <b>30+ analysts</b>.</li>
+</ul>
+
+<div class="proj" style="margin-top:7pt"><span class="t">DRHP to Excel</span> <span class="d">&ndash; Document AI for IPO Prospectuses</span></div>
+<ul class="dash">
+  <li>Built a <b>document-AI</b> pipeline detecting tables, charts and infographics in <b>400-page</b> prospectuses with <b>Azure AI Foundry vision models</b> and <b>pdfplumber</b>, cutting extraction from <b>2&ndash;3 days to 30 minutes</b>.</li>
+</ul>
+
+<div class="proj" style="margin-top:7pt"><span class="t">Azure Platform Engineering</span> <span class="d">&ndash; Infrastructure as Code</span></div>
+<ul class="dash">
+  <li>Automated <b>Entra ID</b> app registrations, roles and <b>RBAC</b> with <b>Terraform</b> across <b>5+ repositories</b>; provisioned <b>11 Bicep modules</b> spanning <b>15 Azure resource types</b>.</li>
+</ul>
+
+<h2>Technical Skills</h2>
+<div class="skills">
+  <div><b>Programming Languages</b>: Python, TypeScript, C#, Java, SQL, Cypher, Bash</div>
+  <div><b>GenAI &amp; LLMs</b>: Agentic AI, RAG, GraphRAG, LLM tool calling, prompt engineering, Azure OpenAI (GPT-4o, GPT-5-mini), Azure AI Foundry Agents</div>
+  <div><b>ML &amp; Data</b>: PyTorch, computer vision, semantic segmentation, Azure AI Document Intelligence, Azure AI Search, Neo4j, speech-to-text</div>
+  <div><b>Backend &amp; Frontend</b>: FastAPI, Pydantic, async Python, REST APIs, .NET / ASP.NET Core, Spring Boot, React, Tailwind CSS, PyQt6</div>
+  <div><b>Cloud &amp; DevOps</b>: Azure (Container Apps, Functions, Key Vault, Azure SQL, Entra ID), Terraform, Bicep, Azure DevOps CI/CD, Docker, Podman, Git, Linux</div>
+</div>
+
+<h2>Projects</h2>
+<div class="ex" style="margin-top:3.6pt"><span class="bul">&bull;</span>
+  <div><span style="color:var(--accent);font-weight:700">Multi-Class Waste Segmentation &ndash; Computer Vision with PyTorch</span></div>
+  <div class="it small">Semantic segmentation of litter imagery on the TACO dataset (MCA Seminar, VJTI).</div>
+</div>
+<ul class="dash">
+  <li>Trained a <b>UNet++ (EfficientNet-B3)</b> model for 10-class <b>semantic segmentation</b>, reaching <b>76.55% mIoU</b> and <b>96.42% pixel accuracy</b>.</li>
+  <li>Tackled class imbalance with weighted <b>Focal-Dice loss</b> and weighted sampling, benchmarked against a <b>SegFormer-B1</b> baseline.</li>
+</ul>
+
+<h2>Positions of Responsibility</h2>
+<ul class="dot">
+  <li><b>Class Representative</b>, MCA, VJTI &ndash; liaison for 60+ students on scheduling and administration.</li>
+  <li><b>Committee Member</b>, Training &amp; Placement Cell, VJTI &ndash; campus recruitment for 60+ students.</li>
+  <li><b>Department Coordinator</b>, Debate &amp; Literary Arts Club, VJTI &ndash; 4 inter-college events, 10+ volunteers.</li>
+</ul>
+
+</body>
+</html>

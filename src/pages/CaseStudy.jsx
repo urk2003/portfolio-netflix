@@ -4,6 +4,8 @@ import Navbar from "../components/Navbar";
 import StatCounter from "../components/StatCounter";
 import TechLogo from "../components/TechLogo";
 import ArchitectureDiagram from "../components/ArchitectureDiagram";
+import BarChart from "../components/BarChart";
+import DataTable from "../components/DataTable";
 import Row from "../components/Row";
 import Footer from "../components/Footer";
 import NotFound from "./NotFound";
@@ -31,36 +33,91 @@ function Chip({ children }) {
   );
 }
 
-function ModeNotice({ setMode }) {
+function BulletList({ items }) {
   return (
-    <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 rounded border border-white/10 bg-white/5 px-4 py-3 text-sm text-gray-300">
-      <span>Viewing as Recruiter - switch to Engineer for architecture and stack detail</span>
-      <button
-        type="button"
-        onClick={() => setMode("engineer")}
-        className={`rounded bg-red-600 px-3 py-1 text-xs font-semibold text-white hover:bg-red-700 ${FOCUS}`}
-      >
-        Switch to Engineer
-      </button>
-    </p>
+    <ul className="max-w-3xl list-disc space-y-2 pl-5 text-base sm:text-lg text-gray-200 marker:text-red-600">
+      {items.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
+  );
+}
+
+function ChipList({ items }) {
+  return (
+    <ul className="flex flex-wrap gap-2">
+      {items.map((item) => (
+        <li key={item}>
+          <Chip>{item}</Chip>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function DiagramStages({ diagram, title }) {
+  if (!Array.isArray(diagram)) return <ArchitectureDiagram diagram={diagram} title={title} />;
+  return (
+    <div className="space-y-8">
+      {diagram.map((stage, index) => (
+        <div key={stage.title}>
+          <h3 className="mb-3 flex items-center gap-3 text-sm font-semibold uppercase tracking-wide text-gray-400">
+            <span
+              aria-hidden="true"
+              className="flex h-6 w-6 items-center justify-center rounded-full bg-red-600 text-xs text-white"
+            >
+              {index + 1}
+            </span>
+            {stage.title}
+          </h3>
+          <ArchitectureDiagram
+            diagram={stage}
+            title={`${title}, ${stage.title}`}
+            caption={index === diagram.length - 1}
+          />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function ProfileNote({ isEngineer, openChooser }) {
+  return (
+    <div className="mx-auto w-full max-w-5xl px-4 sm:px-10 pb-10">
+      <p className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded border border-white/10 bg-white/5 px-4 py-3 text-sm text-gray-300">
+        <span>
+          {isEngineer
+            ? "You are viewing the Engineer profile. Switch to Recruiter for the impact-first summary."
+            : "You are viewing the Recruiter profile. Switch to Engineer for the deep architecture, stack and design decisions."}
+        </span>
+        <button
+          type="button"
+          onClick={openChooser}
+          className={`rounded bg-red-600 px-3 py-1 text-xs font-semibold text-white hover:bg-red-700 ${FOCUS}`}
+        >
+          Switch profile
+        </button>
+      </p>
+    </div>
   );
 }
 
 function CaseStudyView({ project }) {
   const navigate = useNavigate();
-  const { isEngineer, setMode } = useMode();
+  const { isEngineer, openChooser } = useMode();
 
-  const { title, badge, year, tagline, tags, description, bullets, stats, stack, diagram } =
+  const { title, badge, year, tagline, tags, description, bullets, stats, stack, diagram, diagramDeep } =
     project;
+  const rec = project.recruiter;
+  const eng = project.engineer;
+
   const hasStats = Array.isArray(stats) && stats.length > 0;
-  const hasBullets = Array.isArray(bullets) && bullets.length > 0;
-  const hasOverview = Boolean(description) || hasBullets;
   const hasTags = Array.isArray(tags) && tags.length > 0;
   const hasStack = Array.isArray(stack) && stack.length > 0;
-  const hasDiagram = Boolean(diagram);
+  const hasOverview = Boolean(description) || (Array.isArray(bullets) && bullets.length > 0);
+  const activeDiagram = isEngineer ? diagramDeep ?? diagram : diagram;
+  const headerLine = isEngineer ? tagline : rec?.headline ?? tagline;
   const others = projects.filter((p) => p.id !== project.id);
-  const showNotice = !isEngineer && (hasDiagram || hasStack);
-  const showTech = isEngineer ? hasStack : hasTags;
 
   return (
     <div className="min-h-screen bg-[#141414] text-white">
@@ -89,88 +146,136 @@ function CaseStudyView({ project }) {
             )}
             {year && <span>{year}</span>}
           </div>
-          {tagline && <p className="mb-5 max-w-2xl text-base sm:text-lg text-gray-200">{tagline}</p>}
-          {hasTags && (
-            <ul className="flex flex-wrap gap-2">
-              {tags.map((tag) => (
-                <li key={tag}>
-                  <Chip>{tag}</Chip>
-                </li>
-              ))}
-            </ul>
-          )}
+          {headerLine && <p className="mb-5 max-w-2xl text-base sm:text-lg text-gray-200">{headerLine}</p>}
+          {hasTags && <ChipList items={tags} />}
         </div>
       </header>
 
       <main>
-        {hasStats && (
-          <Section title="Impact">
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {stats.map((stat) => (
-                <StatCounter key={stat.label} stat={stat} />
-              ))}
-            </div>
-          </Section>
+        {isEngineer ? (
+          <>
+            {eng?.highlights?.length > 0 ? (
+              <Section title="Under the hood">
+                <BulletList items={eng.highlights} />
+              </Section>
+            ) : (
+              hasOverview && (
+                <Section title="Overview">
+                  {description && (
+                    <p className="max-w-3xl text-base sm:text-lg leading-relaxed text-gray-200">{description}</p>
+                  )}
+                  {bullets?.length > 0 && <BulletList items={bullets} />}
+                </Section>
+              )
+            )}
+
+            {activeDiagram && (
+              <Section title="Architecture">
+                <DiagramStages diagram={activeDiagram} title={title} />
+              </Section>
+            )}
+
+            {hasStack && (
+              <Section title="Tech stack">
+                <div className="space-y-5">
+                  {stack.map((entry) => (
+                    <div key={entry.group}>
+                      <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-gray-400">
+                        {entry.group}
+                      </h3>
+                      <ChipList items={entry.items} />
+                    </div>
+                  ))}
+                </div>
+              </Section>
+            )}
+
+            {hasStats && (
+              <Section title="By the numbers">
+                <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                  {stats.map((stat) => (
+                    <StatCounter key={stat.label} stat={stat} />
+                  ))}
+                </div>
+              </Section>
+            )}
+
+            {eng?.bars?.map((chart) => (
+              <Section key={chart.title} title={chart.title}>
+                <BarChart chart={chart} />
+              </Section>
+            ))}
+
+            {eng?.tables?.map((table) => (
+              <Section key={table.title} title={table.title}>
+                <DataTable table={table} />
+              </Section>
+            ))}
+
+            {eng?.decisions?.length > 0 && (
+              <Section title="Design decisions">
+                <dl className="max-w-3xl space-y-5">
+                  {eng.decisions.map((decision) => (
+                    <div key={decision.title}>
+                      <dt className="font-semibold text-white">{decision.title}</dt>
+                      <dd className="mt-1 text-gray-300">{decision.body}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </Section>
+            )}
+
+            {eng?.limits?.length > 0 && (
+              <Section title="Limitations & next steps">
+                <BulletList items={eng.limits} />
+              </Section>
+            )}
+          </>
+        ) : (
+          <>
+            {hasStats && (
+              <Section title="Impact">
+                <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                  {stats.map((stat) => (
+                    <StatCounter key={stat.label} stat={stat} />
+                  ))}
+                </div>
+              </Section>
+            )}
+
+            {rec?.points?.length > 0 ? (
+              <Section title="What it delivered">
+                <BulletList items={rec.points} />
+              </Section>
+            ) : (
+              hasOverview && (
+                <Section title="Overview">
+                  {description && (
+                    <p className="max-w-3xl text-base sm:text-lg leading-relaxed text-gray-200">{description}</p>
+                  )}
+                  {bullets?.length > 0 && <BulletList items={bullets} />}
+                </Section>
+              )
+            )}
+
+            {activeDiagram && (
+              <Section title="How it works">
+                <ArchitectureDiagram diagram={activeDiagram} title={title} />
+              </Section>
+            )}
+
+            {hasTags && (
+              <Section title="Built with">
+                <ChipList items={tags} />
+              </Section>
+            )}
+          </>
         )}
 
-        {hasOverview && (
-          <Section title="Overview">
-            {description && (
-              <p className="max-w-3xl text-base sm:text-lg leading-relaxed text-gray-200">
-                {description}
-              </p>
-            )}
-            {hasBullets && (
-              <ul className="mt-5 max-w-3xl list-disc space-y-2 pl-5 text-gray-300 marker:text-red-600">
-                {bullets.map((bullet) => (
-                  <li key={bullet}>{bullet}</li>
-                ))}
-              </ul>
-            )}
-          </Section>
-        )}
-
-        {isEngineer && hasDiagram && (
-          <Section title="Architecture">
-            <ArchitectureDiagram diagram={diagram} title={title} />
-          </Section>
-        )}
-
-        {(showTech || showNotice) && (
-          <Section title="Tech stack">
-            {showTech && isEngineer && (
-              <div className="space-y-5">
-                {stack.map((entry) => (
-                  <div key={entry.group}>
-                    <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-gray-400">
-                      {entry.group}
-                    </h3>
-                    <ul className="flex flex-wrap gap-2">
-                      {entry.items.map((item) => (
-                        <li key={item}>
-                          <Chip>{item}</Chip>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            )}
-            {showTech && !isEngineer && (
-              <ul className="flex flex-wrap gap-2">
-                {tags.map((tag) => (
-                  <li key={tag}>
-                    <Chip>{tag}</Chip>
-                  </li>
-                ))}
-              </ul>
-            )}
-            {showNotice && <ModeNotice setMode={setMode} />}
-          </Section>
-        )}
+        <ProfileNote isEngineer={isEngineer} openChooser={openChooser} />
 
         {others.length > 0 && (
-          <div className="pt-8">
+          <div className="pt-4">
             <Row
               title="More like this"
               items={others}

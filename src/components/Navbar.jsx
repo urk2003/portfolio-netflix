@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import ModeSwitcher from "./ModeSwitcher";
+import ProfileMenu from "./ProfileMenu";
 import { scrollToSection } from "../lib/scrollToSection";
 
 const LINKS = [
@@ -52,10 +52,12 @@ export default function Navbar() {
         </nav>
       </div>
       <div className="flex items-center gap-2 sm:gap-4">
-        <ModeSwitcher />
+        <ProfileMenu />
         <a
           href={`${import.meta.env.BASE_URL}Utkarsh_Khandelwal_Resume.pdf`}
-          download
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Resume (PDF, opens in a new tab)"
           className={`bg-red-600 hover:bg-red-700 text-white text-sm font-semibold px-3 sm:px-4 py-1.5 rounded transition-colors ${focusRing}`}
         >
           Resume

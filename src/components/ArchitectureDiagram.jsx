@@ -291,7 +291,7 @@ function NodeShape({ n }) {
   );
 }
 
-export default function ArchitectureDiagram({ diagram, title }) {
+export default function ArchitectureDiagram({ diagram, title, caption = true }) {
   const layout = useMemo(() => layoutDiagram(diagram), [diagram]);
   const figRef = useRef(null);
   const [visible, setVisible] = useState(prefersReducedMotion);
@@ -393,7 +393,7 @@ export default function ArchitectureDiagram({ diagram, title }) {
           )}
         </svg>
       </div>
-      <figcaption className="mt-2 text-xs text-neutral-400">Conceptual overview</figcaption>
+      {caption && <figcaption className="mt-2 text-xs text-neutral-400">Conceptual overview</figcaption>}
     </figure>
   );
 }

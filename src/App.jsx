@@ -4,6 +4,7 @@ import Home from "./pages/Home";
 import CaseStudy from "./pages/CaseStudy";
 import NotFound from "./pages/NotFound";
 import Splash from "./components/Splash";
+import ProfileChooser from "./components/ProfileChooser";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -24,6 +25,7 @@ function App() {
         <Route path="/work/:id" element={<CaseStudy />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
+      <ProfileChooser ready={splashDone} />
       {!splashDone && <Splash onDone={() => setSplashDone(true)} />}
     </>
   );
