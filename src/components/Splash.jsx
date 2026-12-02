@@ -3,8 +3,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 const STORAGE_KEY = "portfolio.splashSeen";
 const DURATION_MS = 3000;
 
-const U_PATH = "M30 14 V92 A30 30 0 0 0 90 92 V14";
-
 function shouldSkip() {
   try {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return true;
@@ -26,27 +24,32 @@ function markSeen() {
   }
 }
 
+// Everything animates transform or opacity only, so it runs on the compositor
+// and stays smooth while the page renders on the main thread underneath.
 const STYLES = `
   .splash-overlay { animation: splash-fade 600ms ease-in 2400ms forwards; }
-  .splash-stage { animation: splash-zoom 1100ms cubic-bezier(0.55, 0, 0.9, 0.4) 1900ms both; transform-origin: 50% 46%; }
-  .splash-glow { animation: splash-glow 1700ms ease-out 700ms both; }
-  .splash-draw { stroke-dasharray: 1 1; animation: splash-draw 1000ms cubic-bezier(0.65, 0, 0.35, 1) 250ms both; }
-  .splash-draw-shade { stroke-dasharray: 1 1; animation: splash-draw 1000ms cubic-bezier(0.65, 0, 0.35, 1) 400ms both; }
-  .splash-sheen { animation: splash-sheen 900ms ease-in-out 1250ms both; }
-  .splash-flash { animation: splash-flash 700ms ease-out 1250ms both; }
+  .splash-stage { will-change: transform, opacity; transform-origin: 50% 42%; animation: splash-zoom 1000ms cubic-bezier(0.55, 0, 0.9, 0.4) 1900ms both; }
+  .splash-glow { will-change: transform, opacity; animation: splash-glow 1700ms ease-out 700ms both; }
 
-  @keyframes splash-draw {
-    from { stroke-dashoffset: 1; }
-    to { stroke-dashoffset: 0; }
-  }
+  .splash-u { --u: clamp(1.4px, 0.235vh, 2.2px); position: relative; width: calc(86 * var(--u)); height: calc(121 * var(--u)); }
+  .splash-layer { position: absolute; inset: 0; }
+  .splash-layer--shade { --c: #6b0008; --d: 120ms; transform: translate(calc(5 * var(--u)), calc(3 * var(--u))); }
+  .splash-layer--main { --c: #e50914; --d: 0ms; }
+  .splash-layer--flash { --c: #ffffff; --d: 0ms; will-change: opacity; animation: splash-flash 700ms ease-out 1300ms both; }
+
+  .splash-bar { position: absolute; top: 0; width: calc(26 * var(--u)); height: calc(79 * var(--u)); background: var(--c); will-change: transform; }
+  .splash-bar--left { left: 0; transform-origin: 50% 0; animation: splash-bar 380ms cubic-bezier(0.3, 0.7, 0.2, 1) calc(250ms + var(--d)) both; }
+  .splash-bar--right { left: calc(60 * var(--u)); transform-origin: 50% 100%; animation: splash-bar 380ms cubic-bezier(0.3, 0.7, 0.2, 1) calc(950ms + var(--d)) both; }
+  .splash-curve-clip { position: absolute; left: 0; top: calc(78 * var(--u)); width: calc(86 * var(--u)); height: calc(43 * var(--u)); overflow: hidden; will-change: transform; animation: splash-wipe-out 420ms ease-in-out calc(600ms + var(--d)) both; }
+  .splash-curve { width: 100%; height: 100%; box-sizing: border-box; border: calc(26 * var(--u)) solid var(--c); border-top: 0; border-radius: 0 0 calc(43 * var(--u)) calc(43 * var(--u)); will-change: transform; animation: splash-wipe-in 420ms ease-in-out calc(600ms + var(--d)) both; }
+
+  @keyframes splash-bar { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes splash-wipe-out { from { transform: translateX(-100%); } to { transform: none; } }
+  @keyframes splash-wipe-in { from { transform: translateX(100%); } to { transform: none; } }
   @keyframes splash-glow {
     0% { opacity: 0; transform: scale(0.6); }
     35% { opacity: 1; transform: scale(1); }
     100% { opacity: 0.55; transform: scale(1.1); }
-  }
-  @keyframes splash-sheen {
-    from { transform: translateX(-70px) skewX(-18deg); }
-    to { transform: translateX(150px) skewX(-18deg); }
   }
   @keyframes splash-flash {
     0% { opacity: 0; }
@@ -55,13 +58,25 @@ const STYLES = `
   }
   @keyframes splash-zoom {
     from { transform: scale(1); opacity: 1; }
-    to { transform: scale(22); opacity: 0; }
+    to { transform: scale(9); opacity: 0; }
   }
   @keyframes splash-fade {
     from { opacity: 1; }
     to { opacity: 0; }
   }
 `;
+
+function Layer({ tone }) {
+  return (
+    <div className={`splash-layer splash-layer--${tone}`}>
+      <div className="splash-bar splash-bar--left" />
+      <div className="splash-curve-clip">
+        <div className="splash-curve" />
+      </div>
+      <div className="splash-bar splash-bar--right" />
+    </div>
+  );
+}
 
 export default function Splash({ onDone }) {
   const [visible, setVisible] = useState(() => !shouldSkip());
@@ -125,79 +140,13 @@ export default function Splash({ onDone }) {
         style={{ background: "radial-gradient(circle, rgba(229,9,20,0.38) 0%, rgba(229,9,20,0) 62%)" }}
       />
 
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 120 160"
-        className="splash-stage relative h-[44vh] max-h-[340px] w-auto overflow-visible"
-      >
-        <defs>
-          <filter id="splash-blur" x="-40%" y="-40%" width="180%" height="180%">
-            <feGaussianBlur stdDeviation="6" />
-          </filter>
-          <linearGradient id="splash-sheen-gradient" x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0" stopColor="#fff" stopOpacity="0" />
-            <stop offset="0.5" stopColor="#fff" stopOpacity="0.75" />
-            <stop offset="1" stopColor="#fff" stopOpacity="0" />
-          </linearGradient>
-          <mask id="splash-u-mask" maskUnits="userSpaceOnUse" x="-20" y="-20" width="160" height="200">
-            <path d={U_PATH} fill="none" stroke="#fff" strokeWidth="26" strokeLinecap="butt" strokeLinejoin="round" />
-          </mask>
-        </defs>
-
-        <path
-          d={U_PATH}
-          pathLength="1"
-          fill="none"
-          stroke="#e50914"
-          strokeWidth="26"
-          strokeLinecap="butt"
-          filter="url(#splash-blur)"
-          className="splash-draw"
-          opacity="0.55"
-        />
-        <path
-          d={U_PATH}
-          pathLength="1"
-          fill="none"
-          stroke="#6b0008"
-          strokeWidth="26"
-          strokeLinecap="butt"
-          className="splash-draw-shade"
-          transform="translate(5 3)"
-        />
-        <path
-          d={U_PATH}
-          pathLength="1"
-          fill="none"
-          stroke="#e50914"
-          strokeWidth="26"
-          strokeLinecap="butt"
-          className="splash-draw"
-        />
-        <path
-          d={U_PATH}
-          pathLength="1"
-          fill="none"
-          stroke="#ff4d57"
-          strokeWidth="5"
-          strokeLinecap="butt"
-          className="splash-draw"
-          transform="translate(-8 0)"
-          opacity="0.7"
-        />
-
-        <g mask="url(#splash-u-mask)">
-          <rect className="splash-sheen" x="0" y="-10" width="46" height="180" fill="url(#splash-sheen-gradient)" />
-        </g>
-        <path
-          d={U_PATH}
-          fill="none"
-          stroke="#fff"
-          strokeWidth="26"
-          strokeLinecap="butt"
-          className="splash-flash"
-        />
-      </svg>
+      <div aria-hidden="true" className="splash-stage relative">
+        <div className="splash-u">
+          <Layer tone="shade" />
+          <Layer tone="main" />
+          <Layer tone="flash" />
+        </div>
+      </div>
 
       <button
         ref={skipRef}
