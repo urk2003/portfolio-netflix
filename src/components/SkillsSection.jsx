@@ -1,4 +1,5 @@
 import { skillGenres } from "../data/content";
+import TechLogo from "./TechLogo";
 
 export default function SkillsSection() {
   return (
@@ -17,8 +18,9 @@ export default function SkillsSection() {
               {group.skills.map((skill) => (
                 <span
                   key={skill}
-                  className="text-xs bg-white/5 text-gray-200 px-2 py-1 rounded border border-white/10"
+                  className="inline-flex items-center gap-1.5 text-xs bg-white/5 text-gray-200 px-2 py-1 rounded border border-white/10"
                 >
+                  <TechLogo name={skill} size={14} />
                   {skill}
                 </span>
               ))}

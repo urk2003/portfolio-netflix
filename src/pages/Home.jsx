@@ -3,6 +3,7 @@ import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
 import Row from "../components/Row";
 import SkillsSection from "../components/SkillsSection";
+import TechLogoRow from "../components/TechLogoRow";
 import Modal from "../components/Modal";
 import Footer from "../components/Footer";
 import { experienceRow, projectsRow } from "../data/content";
@@ -23,6 +24,7 @@ function Home() {
         <section id="projects">
           <Row title="My Projects" items={projectsRow} onSelect={setSelected} />
         </section>
+        <TechLogoRow />
         <SkillsSection />
       </main>
 

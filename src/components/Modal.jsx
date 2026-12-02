@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { getProject } from "../data/content";
+import TechLogo from "./TechLogo";
 
 const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
@@ -100,8 +101,9 @@ export default function Modal({ item, onClose }) {
             {item.tags.map((tag) => (
               <span
                 key={tag}
-                className="text-xs bg-white/10 text-gray-200 px-2 py-1 rounded border border-white/10"
+                className="inline-flex items-center gap-1.5 text-xs bg-white/10 text-gray-200 px-2 py-1 rounded border border-white/10"
               >
+                <TechLogo name={tag} size={14} />
                 {tag}
               </span>
             ))}

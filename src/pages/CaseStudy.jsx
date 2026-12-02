@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import StatCounter from "../components/StatCounter";
+import TechLogo from "../components/TechLogo";
 import ArchitectureDiagram from "../components/ArchitectureDiagram";
 import Row from "../components/Row";
 import Footer from "../components/Footer";
@@ -23,7 +24,8 @@ function Section({ title, children }) {
 
 function Chip({ children }) {
   return (
-    <span className="rounded bg-white/10 px-2.5 py-1 text-xs sm:text-sm text-gray-200">
+    <span className="inline-flex items-center gap-1.5 rounded bg-white/10 px-2.5 py-1 text-xs sm:text-sm text-gray-200">
+      <TechLogo name={children} size={16} />
       {children}
     </span>
   );
