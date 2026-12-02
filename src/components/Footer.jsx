@@ -12,7 +12,6 @@ export default function Footer() {
                 {profile.email}
               </a>
             </li>
-            <li>{profile.phone}</li>
             <li>
               <a href={profile.github} target="_blank" rel="noreferrer" className="hover:text-white">
                 GitHub — urk2003
