@@ -20,13 +20,13 @@
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
     font-family: "CMU Serif", "Latin Modern Roman", "Times New Roman", serif;
-    font-size: 10pt;
-    line-height: 1.17;
+    font-size: 9.85pt;
+    line-height: 1.14;
     color: #000;
     width: 8.5in;
     height: 11in;
     overflow: hidden;
-    padding: 0.42in 0.56in 0 0.55in;
+    padding: 0.38in 0.5in 0 0.5in;
   }
   a { color: var(--link); text-decoration: none; }
   b, strong { font-weight: 700; }
@@ -43,7 +43,7 @@
     font-weight: 400;
     font-variant: small-caps;
     letter-spacing: 0.01em;
-    margin: 6.5pt 0 3pt;
+    margin: 5pt 0 2.2pt;
     padding-bottom: 0;
     border-bottom: 0.6pt solid #000;
     line-height: 1.15;
@@ -147,20 +147,21 @@
 <h2>Technical Skills</h2>
 <div class="skills">
   <div><b>Programming Languages</b>: Python, TypeScript, C#, Java, SQL, Cypher, Bash</div>
-  <div><b>GenAI &amp; LLMs</b>: Agentic AI, RAG, GraphRAG, LLM tool calling, prompt engineering, Azure OpenAI (GPT-4o, GPT-5-mini), Azure AI Foundry Agents</div>
+  <div><b>GenAI &amp; LLMs</b>: Agentic AI, RAG, GraphRAG, LLM tool calling, prompt engineering, Azure OpenAI (GPT-4o, <span style="white-space:nowrap">GPT-5-mini</span>), Azure AI Foundry Agents</div>
   <div><b>ML &amp; Data</b>: PyTorch, computer vision, semantic segmentation, Azure AI Document Intelligence, Azure AI Search, Neo4j, speech-to-text</div>
   <div><b>Backend &amp; Frontend</b>: FastAPI, Pydantic, async Python, REST APIs, .NET / ASP.NET Core, Spring Boot, React, Tailwind CSS, PyQt6</div>
   <div><b>Cloud &amp; DevOps</b>: Azure (Container Apps, Functions, Key Vault, Azure SQL, Entra ID), Terraform, Bicep, Azure DevOps CI/CD, Docker, Podman, Git, Linux</div>
 </div>
 
-<h2>Projects</h2>
+<h2>Research &amp; Projects</h2>
 <div class="ex" style="margin-top:3.6pt"><span class="bul">&bull;</span>
-  <div><span style="color:var(--accent);font-weight:700">Multi-Class Waste Segmentation &ndash; Computer Vision with PyTorch</span></div>
-  <div class="it small">Semantic segmentation of litter imagery on the TACO dataset (MCA Seminar, VJTI).</div>
+  <div><span style="color:var(--accent);font-weight:700">Multi-Class Waste Segmentation on the TACO Dataset Using UNet++ &ndash; Research Paper</span></div>
+  <div class="it small">First author, with Dr. Sonali Ajankar (MCA Seminar, VJTI). Case study: <a href="https://urk2003.github.io/portfolio-netflix/#/work/waste-segmentation">urk2003.github.io/portfolio-netflix</a></div>
 </div>
 <ul class="dash">
-  <li>Trained a <b>UNet++ (EfficientNet-B3)</b> model for 10-class <b>semantic segmentation</b>, reaching <b>76.55% mIoU</b> and <b>96.42% pixel accuracy</b>.</li>
-  <li>Tackled class imbalance with weighted <b>Focal-Dice loss</b> and weighted sampling, benchmarked against a <b>SegFormer-B1</b> baseline.</li>
+  <li>Built a 10-class <b>semantic segmentation</b> pipeline: consolidated <b>60 TACO labels into 9 recycling-relevant classes</b>; a <b>UNet++ (EfficientNet-B3)</b> model reaches <b>76.55% mIoU</b> and <b>96.42% pixel accuracy</b>.</li>
+  <li>Tackled &gt;90% background imbalance with a custom weighted <b>Focal-Dice loss</b>, weighted sampling and <b>OneCycleLR</b>; benchmarked against a <b>SegFormer-B1</b> baseline.</li>
+  <li>Analysed failure modes (boundary over-segmentation, sub-30 px objects); proposed boundary-aware loss, INT8 edge deployment.</li>
 </ul>
 
 <h2>Positions of Responsibility</h2>
