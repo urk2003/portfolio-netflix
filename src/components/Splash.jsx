@@ -27,6 +27,7 @@ function markSeen() {
 export default function Splash({ onDone }) {
   const [visible, setVisible] = useState(() => !shouldSkip());
   const doneRef = useRef(false);
+  const skipRef = useRef(null);
   const onDoneRef = useRef(onDone);
 
   useEffect(() => {
@@ -57,6 +58,7 @@ export default function Splash({ onDone }) {
     if (!visible) return undefined;
     const timer = setTimeout(finish, DURATION_MS);
     window.addEventListener("keydown", finish);
+    skipRef.current?.focus();
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
@@ -94,6 +96,7 @@ export default function Splash({ onDone }) {
         UTKARSH<span className="text-white">FLIX</span>
       </span>
       <button
+        ref={skipRef}
         type="button"
         onClick={finish}
         className="absolute bottom-6 right-6 text-sm text-gray-300 hover:text-white border border-gray-600 rounded px-3 py-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"

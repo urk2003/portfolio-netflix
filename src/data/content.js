@@ -3,7 +3,6 @@ export const profile = {
   title: "AI Engineer @ Investec",
   tagline:
     "Building agentic AI systems, RAG pipelines, and full-stack platforms — from research assistants to document intelligence.",
-  phone: "+91-8624030575",
   email: "officialutkarshk1@gmail.com",
   github: "https://github.com/urk2003",
   linkedin: "https://linkedin.com/in/urk2003",
@@ -26,8 +25,8 @@ export const profile = {
 export const featured = {
   id: "iris",
   title: "Iris — Agentic Graph-RAG Research Assistant",
-  match: "98% Match",
-  maturity: "Production",
+  match: "Research lookup in 5 seconds",
+  maturity: "Investec",
   tags: ["Azure AI Foundry Agents", "FastAPI", "Neo4j", "GraphRAG"],
   description:
     "An agentic graph-RAG research assistant unifying internal research and SharePoint documents into one analyst workflow at Investec — evidence-linked answers with source citations and auditable tool-call traces, cutting research lookup from a full day to 5 seconds per query.",
@@ -159,7 +158,7 @@ export const projects = [
       {
         kind: "beforeAfter",
         label: "Extraction time (2-3 days before)",
-        before: { value: 3, unit: "days" },
+        before: { prefix: "up to ", value: 3, unit: "days" },
         after: { value: 30, unit: "minutes" },
       },
       { kind: "stat", label: "Pages per prospectus", value: 400 },
@@ -194,7 +193,7 @@ export const projects = [
   {
     id: "waste-segmentation",
     title: "Multi-Class Waste Segmentation",
-    year: "2025",
+    year: "2024–26",
     badge: "MCA Seminar, VJTI",
     tagline: "10-class litter segmentation on the TACO dataset.",
     tags: ["PyTorch", "Computer Vision", "UNet++", "Semantic Segmentation"],
