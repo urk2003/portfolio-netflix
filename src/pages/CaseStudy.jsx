@@ -6,6 +6,7 @@ import TechLogo from "../components/TechLogo";
 import ArchitectureDiagram from "../components/ArchitectureDiagram";
 import BarChart from "../components/BarChart";
 import DataTable from "../components/DataTable";
+import PaperSection from "../components/PaperSection";
 import Row from "../components/Row";
 import Footer from "../components/Footer";
 import NotFound from "./NotFound";
@@ -169,6 +170,12 @@ function CaseStudyView({ project }) {
               )
             )}
 
+            {project.paper && (
+              <Section title="The research paper">
+                <PaperSection paper={project.paper} isEngineer />
+              </Section>
+            )}
+
             {activeDiagram && (
               <Section title="Architecture">
                 <DiagramStages diagram={activeDiagram} title={title} />
@@ -256,6 +263,12 @@ function CaseStudyView({ project }) {
                   {bullets?.length > 0 && <BulletList items={bullets} />}
                 </Section>
               )
+            )}
+
+            {project.paper && (
+              <Section title="The research paper">
+                <PaperSection paper={project.paper} isEngineer={false} />
+              </Section>
             )}
 
             {activeDiagram && (

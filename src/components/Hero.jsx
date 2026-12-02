@@ -24,6 +24,7 @@ export default function Hero() {
       <ProfilePhoto className="absolute right-10 bottom-28 z-10 hidden md:block h-56 w-56 lg:h-72 lg:w-72" />
 
       <div className="relative z-10 px-4 sm:px-10 pb-20 sm:pb-28 max-w-2xl">
+        <ProfilePhoto className="mb-5 h-24 w-24 md:hidden" />
         <p className="text-gray-300 text-sm sm:text-base mb-2 tracking-wide">{variant.eyebrow}</p>
         <h1 className="font-display text-5xl sm:text-7xl mb-4 leading-none">{profile.name}</h1>
         <p className="text-gray-200 text-base sm:text-lg mb-6">{variant.tagline}</p>

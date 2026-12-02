@@ -736,6 +736,50 @@ export const projects = [
         ],
       },
     ],
+    paper: {
+      title: "Multi-Class Waste Segmentation on TACO Dataset Using UNet++",
+      authors:
+        "Utkarsh Rajesh Khandelwal and Dr. Sonali Ajankar, Veermata Jijabai Technological Institute (VJTI), Mumbai",
+      abstract:
+        "Outdoor waste segmentation suffers from extreme class imbalance: background pixels dominate, so conventional pixel accuracy fails to reflect how well waste is actually localised. This paper presents a semantic segmentation framework based on UNet++ with an EfficientNet-B3 encoder for multi-class waste segmentation on the TACO (Trash Annotations in Context) dataset. The fine-grained categories are consolidated into nine material-oriented supercategories (Plastic, Paper, Metal, Glass, Cigarette, Bio/Food, Other/Textile, Hazardous and Unlabelled Litter) plus Background, preserving all annotated instances. To counter the imbalance, training combines a custom Weighted Focal Dice Loss with inverse-frequency class weights, OneCycleLR, AdamW, Automatic Mixed Precision and a WeightedRandomSampler. On a held-out validation set the model reaches 96.42% peak pixel accuracy and 76.55% best mIoU. Boundary over-segmentation and very small objects remain challenging.",
+      gap:
+        "Prior TACO work used either Mask R-CNN instance segmentation, reporting Average Precision of 19.4 (Proença and Simões) and 27.0% (Kozodaev et al.), or binary waste-versus-background segmentation, reaching 92.90% two-class mIoU (Wang et al.) without the material-type classification that sorting needs. No prior study addressed dense multi-class, material-aware waste segmentation with a nested encoder-decoder architecture, imbalance-aware hybrid optimisation and category consolidation. These figures are not directly comparable: AP is an instance-level detection measure, and a two-class mIoU cannot be compared numerically with a 10-class mIoU.",
+      contributions: [
+        "A ten-class dense segmentation pipeline on TACO (nine waste supercategories plus Background), built on UNet++ with an EfficientNet-B3 encoder and trained with a custom Weighted Focal Dice Loss.",
+        "A category consolidation strategy that maps 60 fine-grained TACO classes into nine recycling-relevant supercategories, improving per-class training density.",
+        "Empirical validation that the hybrid training strategy, including a WeightedRandomSampler and OneCycleLR scheduling, achieves a best mIoU of 76.55% on the TACO validation split.",
+        "An analysis of the key failure modes, chiefly boundary over-segmentation and missed objects smaller than about 30 pixels on a side, to guide future improvements.",
+      ],
+      lessons: [
+        "On severely imbalanced segmentation data, the choice of evaluation metric decides whether genuine failure modes are visible: pixel accuracy rewards predicting background, whereas mIoU penalises a model that ignores waste.",
+        "A hybrid Focal-Dice loss optimises hard-example discrimination and region-level overlap at the same time, and the paper concludes this matters more than any single architectural choice.",
+      ],
+      figures: [
+        {
+          key: "fig1",
+          alt: "Architecture diagram: an input image passes through the five stages of an EfficientNet-B3 encoder, the nested UNet++ skip pathways and a final 1 × 1 convolution that produces the output logit tensor.",
+          caption: "Fig. 1. Proposed UNet++ with EfficientNet-B3 encoder for multi-class waste segmentation.",
+        },
+        {
+          key: "fig2",
+          alt: "Two line charts across 40 epochs: the left plots training and validation loss, the right plots pixel accuracy and Waste IoU.",
+          caption:
+            "Fig. 2. Training dynamics over a 40-epoch window. Left: training loss declines from ≈1.5 to below 0.75; validation loss tracks closely. Right: pixel accuracy stabilises near 97%; Waste IoU rises toward 67% with epoch-to-epoch oscillation caused by variable class composition in the 135-image validation set.",
+        },
+        {
+          key: "fig3",
+          alt: "Three line charts across roughly 21 early epochs: training and validation loss, validation Waste IoU and mean IoU, and training and validation accuracy.",
+          caption:
+            "Fig. 3. Early training window (≈21 epochs). Left: training loss declining from ≈0.97 to ≈0.84. Centre: Waste IoU oscillating between 11–13% and mean IoU fluctuating around 24%. Right: training accuracy in the 84–86% range; validation accuracy more volatile between 81–88%.",
+        },
+        {
+          key: "fig4",
+          alt: "Line chart of accuracy against epochs, with training accuracy as a dashed blue line and validation accuracy as a solid red line.",
+          caption:
+            "Fig. 4. Pixel accuracy over the full training run. Training accuracy (dashed blue) stabilises around 84% in later epochs. Validation accuracy (solid red) peaks near 88% at epoch 5 and drifts into the 81–84% range. Since validation loss remained stable throughout, this drift reflects small-sample variability rather than overfitting.",
+        },
+      ],
+    },
   },
 ];
 
