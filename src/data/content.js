@@ -794,7 +794,7 @@ export const projectsRow = projects.filter((p) => p.badge !== "Investec");
 export const skillGenres = [
   {
     genre: "GenAI & LLMs",
-    skills: ["Agentic AI", "RAG", "GraphRAG", "LLM Tool Calling", "Prompt Engineering", "Azure OpenAI", "Azure AI Foundry Agents"],
+    skills: ["Agentic AI", "RAG", "GraphRAG", "LLM Tool Calling", "Azure OpenAI", "Azure AI Foundry Agents"],
   },
   {
     genre: "Programming Languages",
