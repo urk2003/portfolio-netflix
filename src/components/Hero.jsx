@@ -1,6 +1,11 @@
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { profile, featured } from "../data/content";
+import { scrollToSection } from "../lib/scrollToSection";
 
-export default function Hero({ onMoreInfo }) {
+export default function Hero() {
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+
   return (
     <section
       id="home"
@@ -21,18 +26,19 @@ export default function Hero({ onMoreInfo }) {
         </div>
 
         <div className="flex flex-wrap gap-4">
-          <button
-            onClick={onMoreInfo}
-            className="flex items-center gap-2 bg-white text-black font-semibold px-6 py-2.5 rounded hover:bg-white/80 transition-colors"
+          <Link
+            to={`/work/${featured.id}`}
+            className="flex items-center gap-2 bg-white text-black font-semibold px-6 py-2.5 rounded hover:bg-white/80 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             ▶ Featured Project
-          </button>
-          <a
-            href="#contact"
-            className="flex items-center gap-2 bg-gray-500/40 text-white font-semibold px-6 py-2.5 rounded hover:bg-gray-500/60 transition-colors backdrop-blur-sm"
+          </Link>
+          <button
+            type="button"
+            onClick={() => scrollToSection("contact", navigate, pathname)}
+            className="flex items-center gap-2 bg-gray-500/40 text-white font-semibold px-6 py-2.5 rounded hover:bg-gray-500/60 transition-colors backdrop-blur-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             ⓘ Contact Me
-          </a>
+          </button>
         </div>
       </div>
     </section>

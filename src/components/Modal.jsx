@@ -1,20 +1,37 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
+import { getProject } from "../data/content";
+
+const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
 export default function Modal({ item, onClose }) {
+  const closeRef = useRef(null);
+  const open = Boolean(item);
+
   useEffect(() => {
+    if (!open) return undefined;
     const onKey = (e) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const opener = document.activeElement;
+    closeRef.current?.focus();
     return () => {
       window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousOverflow;
+      if (opener instanceof HTMLElement && document.contains(opener)) opener.focus();
     };
-  }, [onClose]);
+  }, [open, onClose]);
 
   if (!item) return null;
 
+  const hasCaseStudy = Boolean(getProject(item.id));
+
   return (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={item.title}
       className="fixed inset-0 z-[100] bg-black/80 flex items-center justify-center p-4"
       onClick={onClose}
     >
@@ -24,8 +41,11 @@ export default function Modal({ item, onClose }) {
       >
         <div className="h-32 bg-gradient-to-br from-red-900 via-zinc-900 to-zinc-900 relative">
           <button
+            ref={closeRef}
+            type="button"
+            aria-label="Close"
             onClick={onClose}
-            className="absolute top-3 right-3 bg-black/60 hover:bg-black/80 text-white rounded-full w-8 h-8 flex items-center justify-center text-lg"
+            className={`absolute top-3 right-3 bg-black/60 hover:bg-black/80 text-white rounded-full w-8 h-8 flex items-center justify-center text-lg ${focusRing}`}
           >
             ✕
           </button>
@@ -45,6 +65,15 @@ export default function Modal({ item, onClose }) {
                 <li key={b}>{b}</li>
               ))}
             </ul>
+          )}
+
+          {hasCaseStudy && (
+            <Link
+              to={`/work/${item.id}`}
+              className={`mb-5 inline-flex items-center gap-2 rounded bg-red-600 px-5 py-2.5 font-semibold text-white transition-colors hover:bg-red-700 ${focusRing}`}
+            >
+              View full case study →
+            </Link>
           )}
 
           <div className="flex flex-wrap gap-2">
