@@ -1,16 +1,33 @@
-# React + Vite
+# UtkarshFlix: Netflix-style portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Portfolio of Utkarsh Khandelwal (AI Engineer, Investec) presented as a streaming catalogue: a browsable home with rows and rank badges, plus a case-study page for every project.
 
-Currently, two official plugins are available:
+- **Recruiter / Engineer mode** (profile-style switch in the navbar): Recruiter leads with impact; Engineer adds the architecture diagram and grouped tech stack.
+- **Code-rendered visuals**: hand-built SVG architecture diagrams and scroll-triggered stat counters, no screenshots.
+- **Splash intro** once per session; all motion respects `prefers-reduced-motion`.
+- Static site, hash routing, so it works on any static host.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack
 
-## React Compiler
+Vite, React 19, Tailwind CSS v4, React Router (hash routing). No backend.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Develop
 
-## Expanding the Oxlint configuration
+```bash
+npm install
+npm run dev      # local dev server
+npm run build    # production bundle in dist/
+npm run lint
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Node 20.19+ or 22.12+ is recommended (Vite 8 requirement).
+
+## Edit the content
+
+Everything shown on the site comes from `src/data/content.js`: profile, projects (stats, tech stack, architecture diagram spec), skills and leadership. Edit that file and rebuild.
+
+## Deploy
+
+Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes it to GitHub Pages.
+
+The spec and plan this was built from are in `docs/superpowers/`.

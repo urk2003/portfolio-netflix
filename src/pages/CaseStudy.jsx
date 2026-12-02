@@ -69,7 +69,7 @@ function CaseStudyView({ project }) {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(180,20,20,0.35),_transparent_60%)]" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-[#141414]/40 to-transparent" />
 
-        <div className="relative z-10 w-full max-w-5xl px-4 sm:px-10 pt-28 pb-10 sm:pb-14">
+        <div className="relative z-10 mx-auto w-full max-w-5xl px-4 sm:px-10 pt-28 pb-10 sm:pb-14">
           <Link
             to="/"
             className={`mb-6 inline-block text-sm text-gray-300 hover:text-white ${FOCUS}`}

@@ -205,8 +205,8 @@ export const projects = [
       "Benchmarked against a SegFormer-B1 baseline",
     ],
     stats: [
-      { kind: "stat", label: "Mean IoU", value: 76.55, suffix: "% mIoU" },
-      { kind: "stat", label: "Pixel accuracy", value: 96.42, suffix: "% pixel accuracy" },
+      { kind: "stat", label: "Mean IoU (mIoU)", value: 76.55, suffix: "%" },
+      { kind: "stat", label: "Pixel accuracy", value: 96.42, suffix: "%" },
       { kind: "stat", label: "Classes", value: 10 },
     ],
     stack: [
