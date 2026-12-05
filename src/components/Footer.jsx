@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { profile, responsibilities } from "../data/content";
 
 const YEAR = new Date().getFullYear();
@@ -6,6 +7,22 @@ const linkCls =
   "nf-press inline-flex min-h-11 items-center rounded-full border border-white/15 px-4 text-sm font-medium text-gray-200 [@media(hover:hover)]:hover:border-white/40 [@media(hover:hover)]:hover:text-white";
 
 export default function Footer() {
+  const [copied, setCopied] = useState(false);
+  const timer = useRef(0);
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  // mailto: does nothing on machines without a mail app, so every click also copies the address and says so.
+  const onEmailClick = () => {
+    navigator.clipboard?.writeText(profile.email).then(
+      () => {
+        setCopied(true);
+        clearTimeout(timer.current);
+        timer.current = setTimeout(() => setCopied(false), 2500);
+      },
+      () => {},
+    );
+  };
+
   return (
     <footer id="contact" className="nf-gutter relative border-t border-white/10 bg-black pb-10 pt-16 text-gray-400 sm:pt-20">
       <div>
@@ -17,11 +34,25 @@ export default function Footer() {
           <h2 className="mb-6 text-3xl font-semibold tracking-tight text-white sm:text-4xl">Get in touch</h2>
           <a
             href={`mailto:${profile.email}`}
+            onClick={onEmailClick}
             className="font-display inline-block break-all text-[clamp(1.75rem,5.2vw,3.75rem)] leading-none tracking-[0.03em] text-white underline decoration-[var(--nf-red)] decoration-2 underline-offset-[10px] transition-colors duration-200 [@media(hover:hover)]:hover:text-[var(--nf-red)]"
           >
             {profile.email}
           </a>
-          <ul className="mt-8 flex flex-wrap gap-3">
+          <p role="status" aria-live="polite" className="mt-3 min-h-5 text-sm text-emerald-400">
+            {copied ? "Email address copied to clipboard" : ""}
+          </p>
+          <ul className="mt-5 flex flex-wrap gap-3">
+            <li>
+              <a
+                href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}`}
+                target="_blank"
+                rel="noreferrer"
+                className={linkCls}
+              >
+                Open in Gmail
+              </a>
+            </li>
             <li>
               <a href={profile.github} target="_blank" rel="noreferrer" className={linkCls}>
                 GitHub — urk2003
