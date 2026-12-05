@@ -9,7 +9,7 @@ function NotFound() {
       />
       <div className="relative">
         <p className="font-display text-sm tracking-[0.3em] text-red-600">ERROR 404</p>
-        <h1 className="mt-2 font-display text-6xl leading-none tracking-wide text-balance sm:text-8xl">
+        <h1 className="mt-4 font-display text-6xl leading-[0.95] tracking-wide text-balance sm:text-8xl">
           Title not found
         </h1>
         <p className="mx-auto mt-5 max-w-md text-gray-400 text-pretty">

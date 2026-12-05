@@ -167,8 +167,12 @@ p {
   display: flex;
   gap: 0.75rem;
   overflow-x: auto;
-  padding: 1rem var(--nf-gutter);
-  margin-block: -1rem;
+  /* Explicit: with overflow-x auto the y axis would compute to auto too, and a hovered card's
+     scale would make the row scroll vertically under the wheel and clip the card's top. */
+  overflow-y: hidden;
+  /* Room for the hover scale (top) and its drop shadow (bottom); cancelled by the negative margin. */
+  padding: 1.25rem var(--nf-gutter) 2.75rem;
+  margin-block: -1.25rem -2.75rem;
   scroll-padding-inline: var(--nf-gutter);
   scroll-snap-type: x proximity;
   overscroll-behavior-x: contain;

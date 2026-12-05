@@ -16,7 +16,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-[600px] h-[88vh] max-h-[880px] w-full items-end overflow-hidden text-white"
+      className="relative flex min-h-[min(88svh,880px)] w-full items-end overflow-hidden pt-[calc(var(--nf-nav-h)+2rem)] text-white"
     >
       {/* Layered backdrop: deep red wash, off-axis glow, side vignette, floor fade into the rows. */}
       <div className="absolute inset-0 bg-gradient-to-br from-[#3a0509] via-[#141414] to-[#141414]" />

@@ -250,7 +250,7 @@ function SectionNav({ items, activeId, barRef }) {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
   return (
-    <div className="sticky top-[60px] sm:top-[68px] z-40 border-b border-white/10 bg-[#141414]/90 backdrop-blur">
+    <div className="sticky top-[var(--nf-nav-h)] z-40 border-b border-white/10 bg-[#141414]/90 backdrop-blur">
       <nav
         aria-label="On this page"
         className="no-scrollbar mx-auto flex w-full max-w-5xl gap-1 overflow-x-auto px-2 sm:px-8"

@@ -47,10 +47,11 @@ export default function ProfileChooser({ ready }) {
       role="dialog"
       aria-modal="true"
       aria-label="Choose a profile"
-      className="fixed inset-0 z-[90] flex items-center justify-center overflow-y-auto bg-[#141414] px-4 py-10"
+      className="fixed inset-0 z-[90] flex overflow-y-auto bg-[#141414] px-4 py-10"
     >
       {ready && (
-        <div className="chooser-in flex flex-col items-center">
+        // m-auto (not items-center on the parent) centres while it fits, and stays scrollable from the top when it doesn't.
+        <div className="chooser-in m-auto flex flex-col items-center">
           <h1 className="mb-10 text-center text-3xl font-medium text-white sm:text-5xl">
             Who&rsquo;s watching?
           </h1>
