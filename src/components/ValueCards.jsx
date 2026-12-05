@@ -4,8 +4,8 @@ export default function ValueCards({ items }) {
   return (
     <ul className={`grid gap-4 sm:grid-cols-2 ${columns}`}>
       {items.map((item) => (
-        <li key={`${item.label}-${item.text}`} className="rounded border border-white/10 bg-white/5 p-5">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-red-500">{item.label}</p>
+        <li key={`${item.label}-${item.text}`} className="rounded-lg border border-white/10 bg-gradient-to-br from-white/[0.06] to-white/[0.02] p-5">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--nf-red)]">{item.label}</p>
           <p className="text-base leading-relaxed text-gray-100">{item.text}</p>
         </li>
       ))}

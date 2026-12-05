@@ -11,7 +11,7 @@ export default function ProfileMenu() {
       onClick={openChooser}
       aria-label={`Profile: ${label}. Switch profile`}
       title="Switch profile"
-      className="flex items-center gap-2 rounded-md p-0.5 text-xs font-medium text-white/80 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      className="nf-press flex min-h-9 items-center gap-2 rounded-md p-0.5 text-xs font-medium text-white/80 [@media(hover:hover)]:hover:text-white"
     >
       <ProfileAvatar id={mode} className="h-8 w-8" />
       <span className="hidden sm:inline">{label}</span>

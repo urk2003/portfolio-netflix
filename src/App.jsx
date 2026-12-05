@@ -5,6 +5,7 @@ import CaseStudy from "./pages/CaseStudy";
 import NotFound from "./pages/NotFound";
 import Splash from "./components/Splash";
 import ProfileChooser from "./components/ProfileChooser";
+import EasterEggs from "./components/easter/EasterEggs";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -26,6 +27,7 @@ function App() {
         <Route path="*" element={<NotFound />} />
       </Routes>
       <ProfileChooser ready={splashDone} />
+      <EasterEggs />
       {!splashDone && <Splash onDone={() => setSplashDone(true)} />}
     </>
   );

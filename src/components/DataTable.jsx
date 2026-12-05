@@ -3,7 +3,7 @@ export default function DataTable({ table }) {
 
   return (
     <figure>
-      <div className="overflow-x-auto rounded border border-white/10">
+      <div className="overflow-x-auto rounded-lg border border-white/10">
         <table className="w-full min-w-[480px] text-left text-sm">
           <caption className="sr-only">{title}</caption>
           <thead className="bg-white/5 text-xs uppercase tracking-wide text-gray-400">

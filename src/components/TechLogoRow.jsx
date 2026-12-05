@@ -1,23 +1,24 @@
 import TechLogo from "./TechLogo";
+import Rail, { SectionHead } from "./Rail";
 import { FEATURED_TECH } from "../data/techIcons";
 
-export default function TechLogoRow() {
+export default function TechLogoRow({ index }) {
   return (
-    <div className="mb-10">
-      <h2 className="text-lg sm:text-2xl font-semibold px-4 sm:px-10 mb-3">Tech I Work With</h2>
-      <ul className="flex gap-3 sm:gap-4 overflow-x-auto no-scrollbar px-4 sm:px-10 scroll-pl-4 sm:scroll-pl-10 pb-2 snap-x">
+    <div className="mb-14 sm:mb-16">
+      <SectionHead index={index} title="Tech I Work With" />
+      <Rail as="ul" label="Tech I Work With">
         {FEATURED_TECH.map((name) => (
           <li
             key={name}
-            className="snap-start shrink-0 w-[112px] sm:w-[128px] h-[104px] sm:h-[116px] rounded-md border border-white/10 bg-gradient-to-br from-zinc-800 to-zinc-900 flex flex-col items-center justify-center gap-3 px-2 transition-transform duration-300 hover:scale-105 hover:border-red-600/60"
+            className="shrink-0 snap-start w-[112px] sm:w-[128px] h-[104px] sm:h-[116px] rounded-lg border border-white/10 bg-gradient-to-br from-[#242424] to-[#181818] flex flex-col items-center justify-center gap-3 px-2"
           >
-            <TechLogo name={name} size={40} />
+            <TechLogo name={name} size={36} />
             <span className="text-[11px] sm:text-xs text-center text-gray-300 leading-tight line-clamp-2">
               {name}
             </span>
           </li>
         ))}
-      </ul>
+      </Rail>
     </div>
   );
 }

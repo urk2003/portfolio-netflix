@@ -17,7 +17,7 @@ export default function BarChart({ chart }) {
             </span>
             <span className="h-3 rounded bg-white/10" aria-hidden="true">
               <span
-                className="block h-full rounded bg-red-600"
+                className="block h-full origin-left rounded bg-[var(--nf-red)]"
                 style={{ width: `${(item.value / max) * 100}%` }}
               />
             </span>

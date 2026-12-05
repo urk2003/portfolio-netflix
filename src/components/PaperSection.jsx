@@ -2,17 +2,22 @@ import { FIGURES } from "../data/figures";
 
 function SubHeading({ children }) {
   return (
-    <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-gray-400">{children}</h3>
+    <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-gray-400">{children}</h3>
   );
 }
 
 function List({ items }) {
   return (
-    <ul className="max-w-3xl list-disc space-y-2 pl-5 text-base sm:text-lg text-gray-200 marker:text-red-600">
-      {items.map((item) => (
-        <li key={item}>{item}</li>
+    <ol className="max-w-3xl divide-y divide-white/10 border-y border-white/10">
+      {items.map((item, i) => (
+        <li key={item} className="flex gap-4 py-3.5">
+          <span aria-hidden="true" className="mt-1 w-6 shrink-0 font-display text-lg leading-none text-red-600 tabular-nums">
+            {String(i + 1).padStart(2, "0")}
+          </span>
+          <span className="text-base leading-relaxed text-gray-200 sm:text-[17px]">{item}</span>
+        </li>
       ))}
-    </ul>
+    </ol>
   );
 }
 
@@ -20,7 +25,7 @@ function Figure({ figure, className = "" }) {
   const image = FIGURES[figure.key];
   if (!image) return null;
   return (
-    <figure className={`rounded border border-white/10 bg-white p-3 ${className}`}>
+    <figure className={`rounded-lg border border-white/10 bg-white p-3 sm:p-4 ${className}`}>
       <img
         src={image.src}
         width={image.width}
@@ -41,8 +46,8 @@ export default function PaperSection({ paper, isEngineer }) {
 
   return (
     <div className="space-y-8">
-      <header>
-        <p className="text-lg font-semibold text-white sm:text-xl">{title}</p>
+      <header className="border-l-2 border-red-600 pl-4">
+        <p className="text-lg font-semibold text-white text-balance sm:text-xl">{title}</p>
         <p className="mt-1 text-sm text-gray-400">{authors}</p>
       </header>
 

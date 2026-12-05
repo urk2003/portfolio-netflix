@@ -61,14 +61,14 @@ export default function ProfileChooser({ ready }) {
                   type="button"
                   data-profile={profile.id}
                   onClick={() => chooseProfile(profile.id)}
-                  className="group flex w-40 flex-col items-center gap-3 rounded-md p-2 text-center focus-visible:outline-none sm:w-48"
+                  className="nf-press group flex w-40 flex-col items-center gap-3 rounded-md p-2 text-center sm:w-48"
                 >
                   <ProfileAvatar
                     id={profile.id}
-                    className="h-28 w-28 border-4 border-transparent transition group-hover:scale-105 group-hover:border-white group-focus-visible:border-white sm:h-36 sm:w-36"
+                    className="h-28 w-28 border-4 border-transparent transition-[transform,border-color] duration-200 ease-[var(--nf-ease-out)] group-focus-visible:scale-105 group-focus-visible:border-white [@media(hover:hover)]:group-hover:scale-105 [@media(hover:hover)]:group-hover:border-white sm:h-36 sm:w-36"
                     glyphClassName="h-12 w-12 sm:h-16 sm:w-16"
                   />
-                  <span className="text-lg text-gray-400 transition-colors group-hover:text-white group-focus-visible:text-white sm:text-xl">
+                  <span className="text-lg text-gray-400 transition-colors group-focus-visible:text-white [@media(hover:hover)]:group-hover:text-white sm:text-xl">
                     {profile.label}
                   </span>
                   <span className="text-xs text-gray-500">{profile.blurb}</span>

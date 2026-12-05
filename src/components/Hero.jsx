@@ -4,6 +4,8 @@ import { scrollToSection } from "../lib/scrollToSection";
 import { useMode } from "../context/mode";
 import ProfilePhoto from "./ProfilePhoto";
 
+const rise = (i) => ({ "--i": i });
+
 export default function Hero() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
@@ -14,41 +16,67 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative h-[85vh] min-h-[560px] w-full flex items-end text-white"
+      className="relative flex min-h-[600px] h-[88vh] max-h-[880px] w-full items-end overflow-hidden text-white"
     >
-      <div className="absolute inset-0 bg-gradient-to-br from-red-950 via-[#141414] to-[#141414]" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(180,20,20,0.35),_transparent_60%)]" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-[#141414]/40 to-transparent" />
+      {/* Layered backdrop: deep red wash, off-axis glow, side vignette, floor fade into the rows. */}
+      <div className="absolute inset-0 bg-gradient-to-br from-[#3a0509] via-[#141414] to-[#141414]" />
+      <div className="absolute inset-0 bg-[radial-gradient(60%_70%_at_12%_8%,rgba(229,9,20,0.30),transparent_65%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(45%_55%_at_82%_55%,rgba(229,9,20,0.14),transparent_70%)]" />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-transparent to-black/30" />
+      <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#141414] via-[#141414]/70 to-transparent" />
 
-      {/* No wrapper: the image carries its own positioning, so nothing renders when no photo exists. */}
-      <ProfilePhoto className="absolute right-10 bottom-28 z-10 hidden md:block h-56 w-56 lg:h-72 lg:w-72" />
+      <div className="nf-gutter relative z-10 mx-auto flex w-full max-w-[1500px] items-end justify-between gap-10 pb-24 sm:pb-32">
+        <div className="max-w-3xl">
+          <ProfilePhoto className="nf-rise mb-6 h-20 w-20 md:hidden" style={rise(0)} />
+          <p
+            className="nf-rise mb-4 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-gray-300 sm:text-sm"
+            style={rise(1)}
+          >
+            <span aria-hidden="true" className="h-0.5 w-8 bg-[var(--nf-red)]" />
+            {variant.eyebrow}
+          </p>
+          <h1
+            className="nf-rise font-display mb-5 leading-[0.92] tracking-[0.02em] text-[clamp(3rem,6.4vw,6rem)]"
+            style={rise(2)}
+          >
+            {profile.name}
+          </h1>
+          <p className="nf-rise mb-6 max-w-xl text-base leading-relaxed text-gray-300 sm:text-lg" style={rise(3)}>
+            {variant.tagline}
+          </p>
 
-      <div className="relative z-10 px-4 sm:px-10 pb-20 sm:pb-28 max-w-2xl">
-        <ProfilePhoto className="mb-5 h-24 w-24 md:hidden" />
-        <p className="text-gray-300 text-sm sm:text-base mb-2 tracking-wide">{variant.eyebrow}</p>
-        <h1 className="font-display text-5xl sm:text-7xl mb-4 leading-none">{profile.name}</h1>
-        <p className="text-gray-200 text-base sm:text-lg mb-6">{variant.tagline}</p>
+          <ul className="nf-rise mb-8 flex flex-wrap items-center gap-2 text-xs sm:text-sm" style={rise(4)}>
+            <li className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 font-semibold text-emerald-400">
+              {featuredVariant.match}
+            </li>
+            <li className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-gray-300">
+              {featuredVariant.maturity}
+            </li>
+          </ul>
 
-        <div className="flex items-center gap-2 text-sm sm:text-base mb-3 text-gray-300">
-          <span className="text-green-500 font-semibold">{featuredVariant.match}</span>
-          <span className="border border-gray-500 px-1 text-xs">{featuredVariant.maturity}</span>
+          <div className="nf-rise flex flex-wrap gap-3" style={rise(5)}>
+            <Link to={`/work/${featured.id}`} className="nf-press nf-btn nf-btn-primary">
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
+                <path d="M7 4.5v15l13-7.5z" />
+              </svg>
+              Featured Project
+            </Link>
+            <button
+              type="button"
+              onClick={() => scrollToSection("contact", navigate, pathname)}
+              className="nf-press nf-btn nf-btn-ghost"
+            >
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 11v6M12 7.5v.01" />
+              </svg>
+              Contact Me
+            </button>
+          </div>
         </div>
 
-        <div className="flex flex-wrap gap-4">
-          <Link
-            to={`/work/${featured.id}`}
-            className="flex items-center gap-2 bg-white text-black font-semibold px-6 py-2.5 rounded hover:bg-white/80 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-          >
-            ▶ Featured Project
-          </Link>
-          <button
-            type="button"
-            onClick={() => scrollToSection("contact", navigate, pathname)}
-            className="flex items-center gap-2 bg-gray-500/40 text-white font-semibold px-6 py-2.5 rounded hover:bg-gray-500/60 transition-colors backdrop-blur-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-          >
-            ⓘ Contact Me
-          </button>
-        </div>
+        {/* No wrapper: the image carries its own positioning, so nothing renders when no photo exists. */}
+        <ProfilePhoto className="nf-rise hidden shrink-0 md:block h-56 w-56 lg:h-72 lg:w-72 xl:h-80 xl:w-80" style={rise(3)} />
       </div>
     </section>
   );

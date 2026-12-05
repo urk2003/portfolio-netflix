@@ -1,33 +1,34 @@
 import { skillGenres } from "../data/content";
 import TechLogo from "./TechLogo";
+import { SectionHead } from "./Rail";
 
-export default function SkillsSection() {
+export default function SkillsSection({ index }) {
   return (
-    <section id="skills" className="px-4 sm:px-10 mb-10">
-      <h2 className="text-lg sm:text-2xl font-semibold mb-4">Browse by Genre</h2>
-      <div className="grid gap-4 sm:grid-cols-2">
+    <section id="skills" className="mb-16 scroll-mt-20">
+      <SectionHead index={index} title="Browse by Genre" />
+      <dl className="nf-gutter">
         {skillGenres.map((group) => (
           <div
             key={group.genre}
-            className="bg-zinc-900/70 border border-white/10 rounded-md p-4 hover:border-red-600/50 transition-colors"
+            className="grid gap-3 border-t border-white/10 py-5 last:border-b md:grid-cols-[14rem_1fr] md:gap-8"
           >
-            <h3 className="text-red-500 font-semibold text-sm mb-2 uppercase tracking-wide">
+            <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--nf-red)] md:pt-1.5">
               {group.genre}
-            </h3>
-            <div className="flex flex-wrap gap-2">
+            </dt>
+            <dd className="m-0 flex flex-wrap gap-2">
               {group.skills.map((skill) => (
                 <span
                   key={skill}
-                  className="inline-flex items-center gap-1.5 text-xs bg-white/5 text-gray-200 px-2 py-1 rounded border border-white/10"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-gray-200 transition-colors duration-200 [@media(hover:hover)]:hover:border-white/25 [@media(hover:hover)]:hover:bg-white/[0.09]"
                 >
                   <TechLogo name={skill} size={14} />
                   {skill}
                 </span>
               ))}
-            </div>
+            </dd>
           </div>
         ))}
-      </div>
+      </dl>
     </section>
   );
 }

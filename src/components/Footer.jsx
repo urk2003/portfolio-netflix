@@ -2,67 +2,77 @@ import { profile, responsibilities } from "../data/content";
 
 const YEAR = new Date().getFullYear();
 
+const linkCls =
+  "nf-press inline-flex min-h-11 items-center rounded-full border border-white/15 px-4 text-sm font-medium text-gray-200 [@media(hover:hover)]:hover:border-white/40 [@media(hover:hover)]:hover:text-white";
+
 export default function Footer() {
   return (
-    <footer id="contact" className="bg-black border-t border-white/10 px-4 sm:px-10 py-12 text-gray-400">
-      <div className="max-w-5xl mx-auto grid gap-10 sm:grid-cols-3">
-        <div>
-          <h3 className="text-white font-semibold mb-3">Get in touch</h3>
-          <ul className="space-y-2 text-sm">
+    <footer id="contact" className="nf-gutter relative border-t border-white/10 bg-black pb-10 pt-16 text-gray-400 sm:pt-20">
+      <div>
+        <div className="mb-14 sm:mb-16">
+          <div className="nf-label mb-3" aria-hidden="true">
+            <span className="nf-label__no">05</span>
+            <span className="nf-label__rule" />
+          </div>
+          <h2 className="mb-6 text-3xl font-semibold tracking-tight text-white sm:text-4xl">Get in touch</h2>
+          <a
+            href={`mailto:${profile.email}`}
+            className="font-display inline-block break-all text-[clamp(1.75rem,5.2vw,3.75rem)] leading-none tracking-[0.03em] text-white underline decoration-[var(--nf-red)] decoration-2 underline-offset-[10px] transition-colors duration-200 [@media(hover:hover)]:hover:text-[var(--nf-red)]"
+          >
+            {profile.email}
+          </a>
+          <ul className="mt-8 flex flex-wrap gap-3">
             <li>
-              <a href={`mailto:${profile.email}`} className="hover:text-white">
-                {profile.email}
-              </a>
-            </li>
-            <li>
-              <a href={profile.github} target="_blank" rel="noreferrer" className="hover:text-white">
+              <a href={profile.github} target="_blank" rel="noreferrer" className={linkCls}>
                 GitHub — urk2003
               </a>
             </li>
             <li>
-              <a href={profile.linkedin} target="_blank" rel="noreferrer" className="hover:text-white">
+              <a href={profile.linkedin} target="_blank" rel="noreferrer" className={linkCls}>
                 LinkedIn — urk2003
               </a>
             </li>
             <li>
-              <a href={`${import.meta.env.BASE_URL}Utkarsh_Khandelwal_Resume.pdf`} download className="hover:text-white">
+              <a href={`${import.meta.env.BASE_URL}Utkarsh_Khandelwal_Resume.pdf`} download className={linkCls}>
                 Resume (PDF)
               </a>
             </li>
           </ul>
         </div>
 
-        <div>
-          <h3 className="text-white font-semibold mb-3">Education</h3>
-          <ul className="space-y-3 text-sm">
-            {profile.education.map((edu) => (
-              <li key={edu.school}>
-                <p className="text-gray-200">{edu.degree}</p>
-                <p>{edu.school}</p>
-                <p className="text-gray-500">
-                  {edu.years} · {edu.detail}
-                </p>
-              </li>
-            ))}
-          </ul>
+        <div className="grid gap-10 border-t border-white/10 pt-10 md:grid-cols-2 md:gap-16">
+          <div>
+            <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--nf-red)]">Education</h3>
+            <ul className="space-y-4 text-sm">
+              {profile.education.map((edu) => (
+                <li key={edu.school}>
+                  <p className="text-gray-100">{edu.degree}</p>
+                  <p>{edu.school}</p>
+                  <p className="text-gray-500">
+                    {edu.years} · {edu.detail}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--nf-red)]">Leadership</h3>
+            <ul className="space-y-4 text-sm">
+              {responsibilities.map((r) => (
+                <li key={r.id}>
+                  <p className="text-gray-100">{r.title}</p>
+                  <p className="text-gray-500">{r.description}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
-        <div>
-          <h3 className="text-white font-semibold mb-3">Leadership</h3>
-          <ul className="space-y-2 text-sm">
-            {responsibilities.map((r) => (
-              <li key={r.id}>
-                <p className="text-gray-200">{r.title}</p>
-                <p className="text-gray-500">{r.description}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <p className="mt-14 border-t border-white/10 pt-6 text-xs text-gray-500">
+          © {YEAR} {profile.name}. Built with React + Tailwind.
+        </p>
       </div>
-
-      <p className="text-center text-xs text-gray-600 mt-10">
-        © {YEAR} {profile.name}. Built with React + Tailwind.
-      </p>
     </footer>
   );
 }

@@ -393,6 +393,18 @@ export default function ArchitectureDiagram({ diagram, title, caption = true }) 
           )}
         </svg>
       </div>
+      <ul aria-label="Legend" className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-neutral-400">
+        {KINDS.filter((k) => nodes.some((n) => n.kind === k)).map((k) => (
+          <li key={k} className="inline-flex items-center gap-1.5 capitalize">
+            <span
+              aria-hidden="true"
+              className="inline-block h-2.5 w-2.5 rounded-sm border"
+              style={{ background: KIND_STYLE[k].fill, borderColor: KIND_STYLE[k].stroke }}
+            />
+            {k}
+          </li>
+        ))}
+      </ul>
       {caption && <figcaption className="mt-2 text-xs text-neutral-400">Conceptual overview</figcaption>}
     </figure>
   );

@@ -1,0 +1,127 @@
+.egg-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 14vh 16px 16px;
+  background: rgba(0, 0, 0, 0.6);
+  animation: egg-fade 120ms var(--nf-ease-out, ease-out);
+}
+.egg-panel {
+  width: 100%;
+  max-width: 560px;
+  max-height: 72vh;
+  overflow: auto;
+  color: #e5e5e5;
+  background: #181818;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+  outline: none;
+  animation: egg-fade 120ms var(--nf-ease-out, ease-out);
+}
+.egg-palette { padding: 0; display: flex; flex-direction: column; overflow: hidden; }
+.egg-input {
+  width: 100%;
+  padding: 16px 18px;
+  font-size: 16px; /* prevents iOS zoom */
+  color: #fff;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  outline: none;
+}
+.egg-input::placeholder { color: #737373; }
+.egg-input:focus-visible { box-shadow: inset 0 -2px 0 var(--nf-red, #E50914); }
+.egg-list { margin: 0; padding: 6px; list-style: none; overflow-y: auto; flex: 1; }
+.egg-opt {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.egg-opt[aria-selected="true"] { background: rgba(255, 255, 255, 0.1); box-shadow: inset 2px 0 0 var(--nf-red, #E50914); }
+.egg-opt-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.egg-opt-group { flex: none; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #737373; align-self: center; }
+.egg-empty { padding: 18px 12px; color: #737373; font-size: 14px; }
+.egg-foot { display: flex; gap: 16px; padding: 8px 14px; font-size: 12px; color: #737373; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.egg-sheet, .egg-term { padding: 22px; }
+.egg-title { margin: 0 0 14px; font-size: 18px; font-weight: 700; color: #fff; }
+.egg-keys { margin: 0 0 18px; }
+.egg-key-row { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 14px; }
+.egg-key-row dt { display: flex; gap: 4px; flex: none; flex-wrap: wrap; }
+.egg-key-row dd { margin: 0; color: #a3a3a3; text-align: right; }
+.egg kbd, .egg-panel kbd, .egg-foot kbd {
+  display: inline-block;
+  min-width: 22px;
+  padding: 1px 6px;
+  margin-right: 3px;
+  font: 12px/1.6 ui-monospace, "Cascadia Code", Menlo, monospace;
+  text-align: center;
+  color: #e5e5e5;
+  background: #2a2a2a;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+.egg-pre {
+  margin: 0 0 18px;
+  font: 13px/1.7 ui-monospace, "Cascadia Code", Menlo, monospace;
+  color: #d4d4d4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.egg-caret { color: var(--nf-red, #E50914); animation: egg-blink 1.1s steps(1) infinite; }
+.egg-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.egg-btn {
+  padding: 9px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(109, 109, 110, 0.7);
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: transform 160ms var(--nf-ease-out, ease-out), background-color 160ms ease;
+}
+.egg-btn:active { transform: scale(0.97); }
+.egg-btn-primary { color: #000; background: #fff; }
+@media (hover: hover) and (pointer: fine) {
+  .egg-btn:hover { background: rgba(109, 109, 110, 0.5); }
+  .egg-btn-primary:hover { background: rgba(255, 255, 255, 0.8); }
+}
+.egg-btn:focus-visible, .egg-toast a:focus-visible, .egg-toast button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.egg-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 9001;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 32px);
+  padding: 12px 14px;
+  font: 13px/1.5 ui-monospace, "Cascadia Code", Menlo, monospace;
+  color: #d4d4d4;
+  background: #0b0b0b;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-left: 3px solid var(--nf-red, #E50914);
+  border-radius: 6px;
+  transform: translateX(-50%);
+  animation: egg-rise 220ms var(--nf-ease-out, ease-out);
+}
+.egg-toast a { color: #fff; text-decoration: underline; overflow-wrap: anywhere; }
+.egg-toast button { flex: none; color: #a3a3a3; background: none; border: 0; font-size: 18px; line-height: 1; cursor: pointer; padding: 2px 6px; }
+@keyframes egg-fade { from { opacity: 0; } }
+@keyframes egg-rise { from { opacity: 0; transform: translate(-50%, 8px); } }
+@keyframes egg-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .egg-backdrop, .egg-panel { animation: none; }
+  .egg-toast { animation: egg-fade 120ms linear; }
+  .egg-caret { animation: none; }
+  .egg-btn { transition: none; }
+}

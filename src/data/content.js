@@ -131,6 +131,16 @@ export const projects = [
         },
       ],
     },
+    explore: {
+      heading: "What graph-RAG makes possible",
+      intro: "These are general capabilities of the technologies involved, not additional claims about this project.",
+      items: [
+        { title: "Multi-hop questions", text: "Because a graph stores entities and the relationships between them, a query can follow links across several documents or records, which plain similarity search over text chunks cannot do directly." },
+        { title: "Provenance as data", text: "Each node or relationship can carry a pointer to its source document, so an answer can be traced back to the exact evidence it was assembled from." },
+        { title: "Auditable agent behaviour", text: "Agent frameworks with tool calling record each tool invocation and its arguments, and tracing can capture the sequence of steps, giving reviewers a replayable account of how an answer was produced." },
+        { title: "One query layer over many sources", text: "Mapping documents from different systems into a shared graph schema lets a single question span sources that were previously searched separately." },
+      ],
+    },
     diagram: {
       nodes: [
         { id: "analyst", label: "Analyst asks a question", kind: "actor" },
@@ -268,6 +278,16 @@ export const projects = [
         },
       ],
     },
+    explore: {
+      heading: "What this kind of platform opens up",
+      intro: "These are general capabilities of the technologies involved, not additional claims about this project.",
+      items: [
+        { title: "Grounded drafting", text: "Retrieval-grounded generation lets a model draft from supplied source material and attach citations, so a reviewer can check each claim against its origin." },
+        { title: "Right model for each step", text: "Orchestrating more than one model lets a pipeline route lighter tasks to smaller, faster models and reserve larger ones for harder reasoning." },
+        { title: "Enterprise identity built in", text: "Single sign-on with Entra ID brings conditional access, group-based roles and centrally managed accounts to an application without it storing passwords." },
+        { title: "Output in the format people already use", text: "Generating Word documents programmatically means drafts arrive in the editable format reviewers and committees already work in, ready for tracked changes." },
+      ],
+    },
     diagram: {
       nodes: [
         { id: "signin", label: "Secure sign-in (SSO)", kind: "actor" },
@@ -374,6 +394,16 @@ export const projects = [
           ],
           note: "Built only from details stated in the resume; internals beyond these are not published here.",
         },
+      ],
+    },
+    explore: {
+      heading: "What on-device speech tooling enables",
+      intro: "These are general capabilities of the technologies involved, not additional claims about this project.",
+      items: [
+        { title: "Speaker diarisation", text: "Speech-to-text paired with diarisation attributes each segment to a speaker, turning a flat transcript into a structured record of who said what." },
+        { title: "Timestamps as an index", text: "Word- or segment-level timestamps let a transcript link back to the audio, so any passage can be checked or replayed at its exact position." },
+        { title: "Language-model clean-up", text: "A post-processing pass can correct punctuation, fix domain terminology and produce summaries or action lists from the raw transcript." },
+        { title: "A desktop client with local control", text: "A native desktop framework such as Qt keeps file handling, export and user workflow on the user's machine, with the heavy transcription step behind a single service call." },
       ],
     },
     diagram: {
@@ -487,6 +517,16 @@ export const projects = [
         },
       ],
     },
+    explore: {
+      heading: "What document AI makes possible",
+      intro: "These are general capabilities of the technologies involved, not additional claims about this project.",
+      items: [
+        { title: "Layout-aware extraction", text: "Combining PDF parsing, which exposes text positions and ruling lines, with vision models that interpret page images handles tables and charts that text extraction alone flattens." },
+        { title: "Visual content as structured data", text: "Vision models can locate charts and infographics on a page and describe or transcribe them, turning images into rows that can be analysed in a spreadsheet." },
+        { title: "Consistent structure across long documents", text: "Rule-based and model-based detection apply the same procedure to every page, which suits long, regularly formatted filings." },
+        { title: "Reuse across document types", text: "The same detect-then-extract pattern extends to other long financial and regulatory documents that mix prose, tables and figures." },
+      ],
+    },
     diagram: {
       nodes: [
         { id: "pdf", label: "400-page prospectus", kind: "data" },
@@ -579,6 +619,16 @@ export const projects = [
           ],
           note: "Built only from details stated in the resume; internals beyond these are not published here.",
         },
+      ],
+    },
+    explore: {
+      heading: "What infrastructure as code makes possible",
+      intro: "These are general capabilities of the technologies involved, not additional claims about this project.",
+      items: [
+        { title: "Repeatable environments", text: "Declaring resources in Terraform or Bicep lets the same definition create matching environments on demand, so dev, test and production differ only by parameters." },
+        { title: "Drift detection", text: "Terraform compares real infrastructure against its state and configuration through a plan, and Azure's what-if operation previews Bicep changes, so out-of-band edits show up before they are applied." },
+        { title: "Reviewable access control", text: "Entra ID app registrations, role assignments and RBAC defined in code go through pull requests, which leaves a version-controlled history of who was granted what and why." },
+        { title: "Policy and quality gates in the pipeline", text: "Because infrastructure is plain text, CI can lint it, validate it and check it against policy rules before anything is deployed." },
       ],
     },
     diagram: {
@@ -785,6 +835,16 @@ export const projects = [
           ],
           note: "† AP is instance-level average precision; it is not directly comparable to semantic mIoU. ‡ Two-class (waste vs. background) mIoU; not comparable to 10-class mIoU. The 76.55% is computed over 10 classes including a dominant background, so a direct numerical comparison with a two-class mIoU is not meaningful; the paper's point is that binary segmentation cannot separate plastic from metal from glass.",
         },
+      ],
+    },
+    explore: {
+      heading: "What segmentation makes possible",
+      intro: "These are general capabilities of the technology, not additional claims about this project.",
+      items: [
+        { title: "Material-aware sorting", text: "Per-pixel class masks tell a system not just that an object is present but which material it is, which is what separating recycling streams needs." },
+        { title: "Beyond bounding boxes", text: "Segmentation gives the exact outline of irregular, overlapping or crumpled items, which suits robotic picking and area-based estimates better than rectangles." },
+        { title: "Monitoring from existing cameras", text: "The same trained model can be run over fixed-camera footage or survey photos to map where litter accumulates and track how it changes between visits." },
+        { title: "From semantic to instance", text: "Adding instance segmentation or tracking on top of class masks extends the approach to counting individual items and following them across frames." },
       ],
     },
     diagram: {

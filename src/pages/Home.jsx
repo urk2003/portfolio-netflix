@@ -15,21 +15,26 @@ function Home() {
   const { mode, isEngineer } = useMode();
   const titles = rowTitles[mode];
 
+  // Section numbers follow the on-screen order, which differs per mode.
+  const tech = isEngineer ? 1 : 3;
+  const experience = isEngineer ? 2 : 1;
+  const projects = isEngineer ? 3 : 2;
+
   return (
-    <div className="min-h-screen bg-[#141414]">
+    <div className="min-h-screen bg-[var(--nf-bg)]">
       <Navbar />
       <Hero />
 
-      <main className="relative z-10 -mt-10 sm:-mt-16">
-        {isEngineer && <TechLogoRow />}
-        <section id="experience">
-          <Row title={titles.experience} items={experienceRow} onSelect={setSelected} />
+      <main className="relative z-10 -mt-12 sm:-mt-20">
+        {isEngineer && <TechLogoRow index={tech} />}
+        <section id="experience" className="scroll-mt-20">
+          <Row index={experience} title={titles.experience} items={experienceRow} onSelect={setSelected} />
         </section>
-        <section id="projects">
-          <Row title={titles.projects} items={projectsRow} onSelect={setSelected} />
+        <section id="projects" className="scroll-mt-20">
+          <Row index={projects} title={titles.projects} items={projectsRow} onSelect={setSelected} />
         </section>
-        {!isEngineer && <TechLogoRow />}
-        <SkillsSection />
+        {!isEngineer && <TechLogoRow index={tech} />}
+        <SkillsSection index={4} />
       </main>
 
       <Footer />

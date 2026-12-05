@@ -5,7 +5,7 @@ const photos = import.meta.glob("../assets/profile.{jpg,jpeg,png,webp}", {
 });
 const PHOTO = Object.values(photos)[0] ?? null;
 
-export default function ProfilePhoto({ className = "" }) {
+export default function ProfilePhoto({ className = "", style }) {
   if (!PHOTO) return null;
   return (
     <img
@@ -13,7 +13,8 @@ export default function ProfilePhoto({ className = "" }) {
       alt="Utkarsh Khandelwal"
       width="320"
       height="320"
-      className={`aspect-square rounded-full object-cover ring-4 ring-red-600/80 shadow-2xl ${className}`}
+      style={style}
+      className={`aspect-square rounded-full object-cover ring-2 ring-white/15 ring-offset-4 ring-offset-[#141414] shadow-[0_0_0_1px_rgba(229,9,20,0.6),0_30px_80px_-10px_rgba(229,9,20,0.35)] ${className}`}
     />
   );
 }
